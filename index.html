@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 핸드북 · 시안 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>try{var t=localStorage.getItem('eh-site-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{--bg:#F2F1ED;--fg:#0B0E14;--muted:#5d6068;--line:#d9d7d0;--card:#fbfaf7;--red:#E03A24;color-scheme:light}
+html[data-theme="dark"]{--bg:#0B0E14;--fg:#F2F1ED;--muted:#9a9ca3;--line:#262a33;--card:#12161e;--red:#ff5a43;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(40px,8vw,88px) max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
+.tag{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--red)}
+h1{font:600 clamp(30px,5vw,46px)/1.15 "Noto Serif KR",serif;margin:12px 0 10px}
+.lead{color:var(--muted);margin:0 0 36px;max-width:60ch}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+li a,li div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 4px;color:inherit;text-decoration:none}
+li a:hover b,li a:focus-visible b{color:var(--red)}
+.k{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+b{font:600 19px/1.4 "Noto Serif KR",serif;display:block}
+small{color:var(--muted);font-size:14.5px}
+.go{font:500 13px "JetBrains Mono",monospace;color:var(--red);white-space:nowrap}
+.soon{opacity:.55}
+@media(max-width:560px){li a,li div{grid-template-columns:minmax(0,1fr)}.go{justify-self:start}}
+.foot{margin-top:28px;font-size:13.5px;color:var(--muted)}
+button{font:500 13px "JetBrains Mono",monospace;background:none;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;float:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button type="button" id="t" aria-label="밝은/어두운 화면 바꾸기">◐ 테마</button>
+  <div class="tag">EVERYHANDBOOK · PREVIEWS</div>
+  <h1>개인 사이트 시안 모음</h1>
+  <p class="lead">공개 사이트에 올리기 전에 여러 판을 나란히 보는 곳입니다. 각 판은 내용이 같고 디자인만 다릅니다. 실제 사이트는 everyhandbook.github.io 입니다.</p>
+  <ol id="list"></ol>
+  <p class="foot">시안이라 링크·문구가 공개판과 다를 수 있습니다. 검색엔진에는 노출되지 않습니다.</p>
+</div>
+<script>
+var V=[
+ {k:'원본',p:'original/',t:'지금 공개 중인 판',d:'미색 바탕 + 다크 전환. 2026-12-06 기준(태그 style-original).'},
+ {k:'새 판',p:'pr4/',t:'새 디자인(taste + impeccable)',d:'Pretendard 본문, Noto Serif KR 제목, 다크 전환 포함.'},
+ {k:'12',p:'ref-12/',t:'잡지형 여백 판',d:'미색 바탕, 큰 글자, 넓은 여백.'},
+ {k:'4',p:'ref-04/',t:'숫자 띠 판',d:'굵은 제목, 버튼 아래 숫자 한 줄과 NOW.'},
+ {k:'6',p:'ref-06/',t:'연락 기대치 판',d:'고정폭 꼬리표, 세리프 제목, 해 본 일 상자.'},
+ {k:'16',p:'ref-16/',t:'액자·질감 판',d:'얇은 액자와 노이즈, 모서리 배치의 미니멀.'}
+];
+var READY=['original/'];
+document.getElementById('list').innerHTML=V.map(function(v){var on=READY.indexOf(v.p)>=0;var inner='<span class="k">'+v.k+'</span><span><b>'+v.t+'</b><small>'+v.d+'</small></span><span class="go">'+(on?'열기 →':'준비 중')+'</span>';return '<li>'+(on?'<a href="'+v.p+'">'+inner+'</a>':'<div class="soon">'+inner+'</div>')+'</li>'}).join('');
+document.getElementById('t').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('eh-site-theme',n)}catch(e){}};
+</script>
+</body>
+</html>

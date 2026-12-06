@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>김태형 · 모두의 핸드북 — 업무를 다시 설계하고, 필요한 도구를 직접 만듭니다</title>
+<meta name="description" content="반복 업무를 AI로 줄이는 일을 합니다. 업무 흐름 분석부터 자동화, 사내 웹서비스 구현까지. 김태형 · 모두의 핸드북.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김태형 · 모두의 핸드북">
+<meta property="og:description" content="업무를 다시 설계하고, 필요한 도구를 직접 만듭니다. 반복 업무를 AI로 줄이는 의뢰도 받습니다.">
+<meta property="og:url" content="https://everyhandbook.github.io">
+<meta property="og:image" content="https://everyhandbook.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="700">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://everyhandbook.github.io/assets/og-card.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  :root { --bg: #F2F1ED; --fg: #0B0E14; }
+  html[data-theme="dark"] { --bg: #0B0E14; --fg: #F2F1ED; }
+  html, body { margin: 0; background: var(--bg); }
+  a { color: var(--fg); text-decoration: none; }
+  a:hover { color: #E03A24; }
+  ::selection { background: #E03A24; color: #F2F1ED; }
+  @media (max-width: 720px) {
+    #about, #request, #work, #projects, #channels, #contact { grid-template-columns: 1fr !important; gap: 24px !important; padding: 56px 0 !important; }
+    #hero { padding: 72px 0 56px !important; }
+    #top { padding: 0 20px !important; }
+    .wordmark { display: none !important; }
+    .navlinks { gap: 14px !important; }
+    .report-flow { grid-template-columns: repeat(2, 1fr) !important; }
+    .report-tiles { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 480px) {
+    .navlinks { gap: 10px !important; font-size: 10px !important; }
+  }
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="120" fill="#0B0E14"></rect>
+    <g transform="translate(36 36)">
+      <svg width="48" height="48" viewBox="0 0 48 48">
+        <path d="M5 12 C13 7 21 14 29 11 C35 9 40 11 43 9 L43 33 C40 35 35 33 29 35 C21 38 13 31 5 36 Z" fill="#F2F1ED"></path>
+        <rect x="16" y="16" width="3.4" height="14" fill="#0B0E14"></rect>
+        <rect x="28.6" y="15" width="3.4" height="14" fill="#0B0E14"></rect>
+        <rect x="19.4" y="24" width="9.2" height="3.4" fill="#0B0E14"></rect>
+      </svg>
+    </g>
+  </svg>
+</template>
+
+<div style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Sans KR', sans-serif; -webkit-font-smoothing: antialiased;">
+
+  <div style="position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);">
+    <div style="max-width: 1080px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <a href="#top" style="display: flex; align-items: center; gap: 12px;">
+        <svg width="40" height="26" viewBox="0 0 48 48">
+          <path d="M5 12 C13 7 21 14 29 11 C35 9 40 11 43 9 L43 33 C40 35 35 33 29 35 C21 38 13 31 5 36 Z" style="fill: var(--fg)"></path>
+          <rect x="16" y="16" width="3.4" height="14" style="fill: var(--bg)"></rect>
+          <rect x="28.6" y="15" width="3.4" height="14" style="fill: var(--bg)"></rect>
+          <rect x="19.4" y="24" width="9.2" height="3.4" style="fill: var(--bg)"></rect>
+        </svg>
+        <span class="wordmark" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: color-mix(in srgb, var(--fg) 60%, transparent);">EVERYHANDBOOK</span>
+      </a>
+      <div class="navlinks" style="display: flex; gap: 22px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em;">
+        <a href="#about" style="color: color-mix(in srgb, var(--fg) 60%, transparent);" style-hover="color: #E03A24;">ABOUT</a>
+        <a href="#work" style="color: color-mix(in srgb, var(--fg) 60%, transparent);" style-hover="color: #E03A24;">WORK</a>
+        <a href="#projects" style="color: color-mix(in srgb, var(--fg) 60%, transparent);" style-hover="color: #E03A24;">PROJECTS</a>
+        <a href="#contact" style="color: color-mix(in srgb, var(--fg) 60%, transparent);" style-hover="color: #E03A24;">CONTACT</a>
+        <div onClick="{{ toggleTheme }}" style="cursor: pointer; min-width: 44px; text-align: center; box-sizing: border-box; color: color-mix(in srgb, var(--fg) 60%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); padding: 5px 10px; margin: -6px 0; white-space: nowrap;" style-hover="color: #E03A24; border-color: #E03A24;">{{ themeLabel }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="top" style="max-width: 1080px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; word-break: keep-all;">
+
+    <div id="hero" style="padding: 110px 0 90px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); display: flex; flex-direction: column; gap: 22px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em; color: #E03A24;">AI TRANSFORMATION &amp; WORKFLOW ENGINEER</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: clamp(48px, 9vw, 96px); font-weight: 700; line-height: 1.0; letter-spacing: -0.02em;">TAEHYUNG<br>KIM</div>
+      <div style="display: flex; align-items: baseline; gap: 16px;">
+        <div style="font-size: 18px; font-weight: 500; color: color-mix(in srgb, var(--fg) 60%, transparent);">김태형</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--fg) 45%, transparent);">AI Automation · Internal Tools · Process Design</div>
+      </div>
+      <div style="font-family: 'Noto Serif KR', serif; font-size: clamp(20px, 3vw, 26px); font-style: italic; line-height: 1.55; max-width: 620px; text-wrap: pretty; margin-top: 10px;">업무를 다시 설계하고,<br>필요한 도구를 직접 만듭니다.</div>
+      <a href="#request" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.04em; color: #E03A24; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;">반복 업무 줄이기 의뢰 받습니다 ↓</a>
+    </div>
+
+    <div id="about" style="padding: 90px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); display: grid; grid-template-columns: 180px 1fr; gap: 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #E03A24;">01 — ABOUT</div>
+      <div style="display: flex; flex-direction: column; gap: 36px; min-width: 0;">
+        <div style="font-size: 19px; line-height: 1.8; max-width: 640px; text-wrap: pretty;">2024년부터 AI와 자동화로 업무를 바꾸는 일을 해 왔습니다. 그 전 공공 분야 6년의 실무 경험으로 조직이 일하는 방식을 이해하고, AI 에이전트(<span style="white-space: nowrap;">Claude Code</span> · Codex)와 노코드·로우코드, 스크립트, <span style="white-space: nowrap;">AI API</span>를 결합해 실제로 돌아가는 자동화 시스템을 만듭니다. 현재는 엔지니어링 기업에서 업무 흐름 분석부터 PoC, 사내 웹서비스 구현까지 AI 전환 전 과정을 담당하고 있습니다. 요즘은 보고서 초안 자동화를 중심으로 일하고, QGIS 같은 공간정보 작업에 AI를 붙이는 시도도 하고 있습니다.</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);">
+          <div style="background: var(--bg); outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700;">3년차</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--fg) 55%, transparent);">AI·자동화 실무 (2024~)</div>
+          </div>
+          <div style="background: var(--bg); outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700;">24+</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--fg) 55%, transparent);">자동화·AI 프로젝트</div>
+          </div>
+          <div style="background: var(--bg); outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700;">3</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--fg) 55%, transparent);">운영 중인 사내 AI 웹서비스</div>
+          </div>
+          <div style="background: var(--bg); outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700;">6Y</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--fg) 55%, transparent);">공공 분야 실무 경력</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{ stack }}" as="s" hint-placeholder-count="8">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; padding: 7px 12px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); color: color-mix(in srgb, var(--fg) 70%, transparent);">{{ s }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div id="request" style="padding: 90px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); display: grid; grid-template-columns: 180px 1fr; gap: 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #E03A24;">02 — REQUEST</div>
+      <div style="display: flex; flex-direction: column; gap: 28px; min-width: 0;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="font-size: 26px; font-weight: 600; letter-spacing: -0.01em;">반복 업무 줄이기 의뢰</div>
+          <div style="font-size: 16px; line-height: 1.75; color: color-mix(in srgb, var(--fg) 70%, transparent); max-width: 620px; text-wrap: pretty;">회사 일과 별개로, 매일 손으로 반복하는 일 하나를 AI로 줄여 드리는 일을 시범으로 하고 있습니다. 엑셀 정리, 문자 보내기, 보고서 쓰기 같은 일이 잘 맞습니다. 예를 들면 하루 1시간 걸리던 정리를 10분으로 줄이는 일입니다.</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);">
+          <div style="outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24;">01</div>
+            <div style="font-size: 16px; font-weight: 600;">먼저 듣습니다</div>
+            <div style="font-size: 14px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">어떤 일을 얼마나 자주, 얼마나 오래 하시는지 듣고 될 만한 일일 때만 시작합니다.</div>
+          </div>
+          <div style="outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24;">02</div>
+            <div style="font-size: 16px; font-weight: 600;">나눠서 받습니다</div>
+            <div style="font-size: 14px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">비용은 한 번에 받지 않고 시작할 때, 해결됐을 때, 그 뒤에도 잘 쓰일 때로 나눠서 받습니다.</div>
+          </div>
+          <div style="outline: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); outline-offset: -0.5px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24;">03</div>
+            <div style="font-size: 16px; font-weight: 600;">2주 뒤 다시 확인합니다</div>
+            <div style="font-size: 14px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">만들어 드리고 끝내지 않고, 실제로 쓰이는지 확인한 뒤 한 번 고쳐 드립니다.</div>
+          </div>
+        </div>
+        <a href="#contact" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.04em; color: #E03A24; display: inline-flex; align-items: center; gap: 8px;">메일로 문의하기 ↓</a>
+      </div>
+    </div>
+
+    <sc-if value="{{ showWork }}" hint-placeholder-val="{{ true }}">
+    <div id="work" style="padding: 90px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); display: grid; grid-template-columns: 180px 1fr; gap: 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #E03A24;">03 — WORK</div>
+      <div style="display: flex; flex-direction: column; gap: 44px; min-width: 0;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="font-size: 26px; font-weight: 600; letter-spacing: -0.01em;">만들고 있는 것</div>
+          <div style="font-size: 16px; line-height: 1.75; color: color-mix(in srgb, var(--fg) 70%, transparent); max-width: 620px; text-wrap: pretty;">회사에서는 업무 흐름 분석 → n8n PoC → 웹서비스 구현의 3단계로 AI 전환을 진행하고, 개인적으로는 읽고 배우는 도구를 만듭니다.</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 36px;">
+          <div style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 44px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);">
+            <div style="border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: #FFFFFF;">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(11,14,20,0.15);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(11,14,20,0.5); margin-left: 8px; white-space: nowrap;">REPORT DRAFT — AI GENERATED</div>
+              </div>
+              <div class="report-tiles" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px; background: #E7E5DE; align-items: start;">
+                <img src="assets/report/draft-p1-heading.jpg" alt="보고서 초안 — 장 도입부" style="display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 6px rgba(11,14,20,0.15);">
+                <img src="assets/report/draft-p2-table.jpg" alt="보고서 초안 — 표" style="display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 6px rgba(11,14,20,0.15);">
+                <img src="assets/report/draft-p3-map.jpg" alt="보고서 초안 — 지도 도판" style="display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 6px rgba(11,14,20,0.15);">
+                <img src="assets/report/draft-p4-network.jpg" alt="보고서 초안 — 계획 도판" style="display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 1px 6px rgba(11,14,20,0.15);">
+              </div>
+              <div class="report-flow" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: rgba(11,14,20,0.15); border-top: 1px solid rgba(11,14,20,0.15);">
+                <div style="background: #FFFFFF; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E03A24;">01</div>
+                  <div style="font-size: 15px; font-weight: 600; color: #0B0E14;">접수</div>
+                  <div style="font-size: 12.5px; line-height: 1.55; color: rgba(11,14,20,0.6); text-wrap: pretty;">과업지시서를 올립니다</div>
+                </div>
+                <div style="background: #FFFFFF; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E03A24;">02</div>
+                  <div style="font-size: 15px; font-weight: 600; color: #0B0E14;">자료 조사</div>
+                  <div style="font-size: 12.5px; line-height: 1.55; color: rgba(11,14,20,0.6); text-wrap: pretty;">공공 자료와 사내 자료를 모읍니다</div>
+                </div>
+                <div style="background: #FFFFFF; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E03A24;">03</div>
+                  <div style="font-size: 15px; font-weight: 600; color: #0B0E14;">장별 작성</div>
+                  <div style="font-size: 12.5px; line-height: 1.55; color: rgba(11,14,20,0.6); text-wrap: pretty;">본문·표·도판을 구성합니다</div>
+                </div>
+                <div style="background: #FFFFFF; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E03A24;">04</div>
+                  <div style="font-size: 15px; font-weight: 600; color: #0B0E14;">검사</div>
+                  <div style="font-size: 12.5px; line-height: 1.55; color: rgba(11,14,20,0.6); text-wrap: pretty;">형식과 근거를 확인합니다</div>
+                </div>
+                <div style="background: #FFFFFF; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E03A24;">05</div>
+                  <div style="font-size: 15px; font-weight: 600; color: #0B0E14;">서식 출력</div>
+                  <div style="font-size: 12.5px; line-height: 1.55; color: rgba(11,14,20,0.6); text-wrap: pretty;">회사 서식 문서로 냅니다</div>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24; flex: none;">W1</div>
+                <div style="font-size: 19px; font-weight: 600;">보고서 초안 생성 도구</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--fg) 50%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); padding: 3px 8px; white-space: nowrap; flex: none;">COMPANY</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #E03A24; border: 1px solid #E03A24; padding: 3px 8px; white-space: nowrap; flex: none;">MAIN · IN PROGRESS</div>
+              </div>
+              <div style="font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 65%, transparent); max-width: 620px; text-wrap: pretty;">지금 가장 많은 시간을 쓰는 일입니다. 위는 AI가 생성한 국가유산 정비계획 보고서 초안입니다. 과업지시서를 올리면 자료 조사, 장별 초안 작성, 형식·근거 검사, 회사 서식 문서 출력까지 사내 전용 서버에서 이어서 진행됩니다. 본문과 표, 지도·계획 도판을 함께 구성하고, 근거를 찾지 못한 곳은 지어내지 않고 확인이 필요하다고 표시합니다. 사내에서 운영하면서 완납본 수준의 품질을 목표로 고치고 있습니다.</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 44px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);">
+            <div style="border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: #FFFFFF;">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(11,14,20,0.15);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(11,14,20,0.5); margin-left: 8px; white-space: nowrap;">HR DIGITALIZATION</div>
+              </div>
+              <img src="assets/webapps/hr-staffing-v2.jpg" alt="인력수급 전산화" style="display: block; width: 100%; height: auto;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24; flex: none;">W2</div>
+                <div style="font-size: 19px; font-weight: 600;">인력수급 전산화</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--fg) 50%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); padding: 3px 8px; white-space: nowrap; flex: none;">COMPANY</div>
+              </div>
+              <div style="font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 65%, transparent); max-width: 620px; text-wrap: pretty;">인력수급 요청부터 5단계 결재 흐름(인사 접수 → 재무 검토 → 수주/입찰 검토 → 최종 판단 → 결재본·TO 반영), 처리이력 추적까지 한 흐름으로 처리하는 대시보드. 요청서 공식 PDF 출력 지원.</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 44px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);">
+            <div style="border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: #FFFFFF;">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(11,14,20,0.15);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(11,14,20,0.5); margin-left: 8px; white-space: nowrap;">QGIS + AI</div>
+              </div>
+              <div style="background: #E7E5DE; padding: 16px; display: flex; justify-content: center;"><img src="assets/webapps/qgis-boundary.jpg" alt="항공사진에서 AI가 다시 그은 땅 경계" style="display: block; width: 100%; max-width: 420px; height: auto; box-shadow: 0 1px 6px rgba(11,14,20,0.15);"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24; flex: none;">W3</div>
+                <div style="font-size: 19px; font-weight: 600;">QGIS에 AI 붙여 보기</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--fg) 50%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); padding: 3px 8px; white-space: nowrap; flex: none;">COMPANY</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #E03A24; border: 1px solid #E03A24; padding: 3px 8px; white-space: nowrap; flex: none;">EXPERIMENT</div>
+              </div>
+              <div style="font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 65%, transparent); max-width: 620px; text-wrap: pretty;">항공사진을 보고 땅 경계를 다시 긋는 일처럼 사람이 하나하나 하던 공간정보 작업을 AI 에이전트가 어디까지 해 주는지 시험하고 있습니다. 사진의 주황색 부분이 AI가 논에서 숲을 떼어 낸 구역입니다.</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 44px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);">
+            <div style="border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: #FFFFFF;">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(11,14,20,0.15);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(11,14,20,0.5); margin-left: 8px; white-space: nowrap;">EVERYREAD</div>
+              </div>
+              <img src="assets/webapps/everyread-reader.jpg" alt="EveryRead 독서 웹앱" style="display: block; width: 100%; height: auto;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24; flex: none;">W4</div>
+                <div style="font-size: 19px; font-weight: 600;">EveryRead — 독서 웹앱</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--fg) 50%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); padding: 3px 8px; white-space: nowrap; flex: none;">PERSONAL</div>
+              </div>
+              <div style="font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 65%, transparent); max-width: 620px; text-wrap: pretty;">영어 원서를 한국어로 읽고 듣는 바이링궐 리더. 기기 간 읽던 위치·형광펜·메모 동기화, 카드별 AI 낭독(TTS), AI 질문 기능.</div>
+              <a href="https://everyread-demo.web.app" target="_blank" rel="noopener" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #E03A24; display: inline-flex; align-items: center; gap: 8px;">everyread-demo.web.app ↗</a>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px; ">
+            <div style="border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: #FFFFFF;">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid rgba(11,14,20,0.15);">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(11,14,20,0.25);"></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(11,14,20,0.5); margin-left: 8px; white-space: nowrap;">YOUTUBE → NOTION</div>
+              </div>
+              <img src="assets/webapps/youtube-notion-db.jpg" alt="유튜브 자료 요약 자동화" style="display: block; width: 100%; height: auto;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E03A24; flex: none;">W5</div>
+                <div style="font-size: 19px; font-weight: 600;">유튜브 자료 요약·정리 자동화</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--fg) 50%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); padding: 3px 8px; white-space: nowrap; flex: none;">PERSONAL</div>
+              </div>
+              <div style="font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 65%, transparent); max-width: 620px; text-wrap: pretty;">재생목록에 영상을 저장하면 자동으로 타임라인별 요약이 생성되어 Notion 데이터베이스에 정리되는 파이프라인. 저장만 하면 몇 분 내 요약이 도착합니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <div id="projects" style="padding: 90px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); display: grid; grid-template-columns: 180px 1fr; gap: 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #E03A24;">04 — PROJECTS</div>
+      <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0;">
+        <div style="font-size: 16px; line-height: 1.75; color: color-mix(in srgb, var(--fg) 70%, transparent); max-width: 620px; text-wrap: pretty;">완료했거나 운영 단계를 마친 프로젝트들. 2024년부터 개인·클라이언트 자동화 24건과 사내 과제 중 일부:</div>
+        <div style="display: flex; flex-direction: column; border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 20px 4px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);" style-hover="background: color-mix(in srgb, var(--fg) 4%, transparent);">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: color-mix(in srgb, var(--fg) 40%, transparent); padding-top: 3px;">{{ p.id }}</div>
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                <div style="font-size: 16px; font-weight: 600;">{{ p.name }}</div>
+                <div style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">{{ p.desc }}</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #E03A24;">{{ p.stack }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div id="channels" style="padding: 90px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); display: grid; grid-template-columns: 180px 1fr; gap: 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #E03A24;">05 — CHANNELS</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0;">
+        <a href="https://www.inflearn.com/course/make_apps_script_ai" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 4%, transparent);" style-hover="border-color: #E03A24;">
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+            <div style="font-size: 19px; font-weight: 600;">인프런 · 업무자동화, 이 강의 하나로 끝!</div>
+            <div style="font-size: 15px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">Make + Apps Script + AI로 업무를 자동화하는 입문 강의. 46강, 2026년 11월 기준 평점 4.7 · 수강생 60명.</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E03A24; word-break: break-all;">inflearn.com/course/make_apps_script_ai</div>
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #E03A24; flex: none;">↗</div>
+        </a>
+        <a href="https://www.threads.com/@everyhandbook" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 4%, transparent);" style-hover="border-color: #E03A24;">
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+            <div style="font-size: 19px; font-weight: 600;">Threads · 김태형 | 모두의 핸드북</div>
+            <div style="font-size: 15px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">AI로 일하고 읽고 배우는 과정을 거의 매일 짧게 적습니다.</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E03A24; word-break: break-all;">threads.com/@everyhandbook</div>
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #E03A24; flex: none;">↗</div>
+        </a>
+        <a href="https://www.youtube.com/@everyhandbook" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 4%, transparent);" style-hover="border-color: #E03A24;">
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+            <div style="font-size: 19px; font-weight: 600;">YouTube · 모두의 핸드북</div>
+            <div style="font-size: 15px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 60%, transparent); text-wrap: pretty;">자동화 강의 영상으로 시작해, 지금은 쇼츠를 비롯해 이것저것 실험하는 채널입니다.</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E03A24; word-break: break-all;">youtube.com/@everyhandbook</div>
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #E03A24; flex: none;">↗</div>
+        </a>
+      </div>
+    </div>
+
+    <div id="contact" style="padding: 90px 0 70px; display: grid; grid-template-columns: 180px 1fr; gap: 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #E03A24;">06 — CONTACT</div>
+      <div style="display: flex; flex-direction: column; gap: 28px; min-width: 0;">
+        <div style="font-family: 'Noto Serif KR', serif; font-size: clamp(20px, 3vw, 26px); font-style: italic; line-height: 1.55; text-wrap: pretty; max-width: 560px;">반복하는 일이 있다면, 어떤 일인지 편하게 적어 보내 주세요.</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <div onClick="{{ copyMail }}" style="display: flex; align-items: center; gap: 14px; padding: 18px 22px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 4%, transparent); cursor: pointer; min-height: 44px; box-sizing: border-box;" style-hover="border-color: #E03A24;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #E03A24;">MAIL</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; white-space: nowrap;">everyhandbook@gmail.com</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: color-mix(in srgb, var(--fg) 50%, transparent); white-space: nowrap; flex: none;">{{ copyLabel }}</div>
+          </div>
+          <div onClick="{{ saveContact }}" style="display: flex; align-items: center; gap: 12px; padding: 18px 22px; background: var(--fg); cursor: pointer; min-height: 44px; box-sizing: border-box;" style-hover="background: #E03A24;">
+            <div style="font-size: 15px; font-weight: 600; color: var(--bg); white-space: nowrap;">연락처 저장</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: color-mix(in srgb, var(--bg) 55%, transparent);">.VCF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); padding: 24px 0 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--fg) 40%, transparent);">© 2026 TAEHYUNG KIM</div>
+      <div style="font-size: 13px; font-weight: 500; color: color-mix(in srgb, var(--fg) 40%, transparent);">모두의 핸드북 · everyhandbook</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showWork&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;내용&quot;, &quot;description&quot;: &quot;사내 AX 섹션 표시 (공개 범위 조절용)&quot;}}">
+class Component extends DCLogic {
+  state = { copied: false, theme: "light" };
+
+  componentDidMount() {
+    let t = "light";
+    try { t = localStorage.getItem("eh-site-theme") || "light"; } catch (e) {}
+    this.applyTheme(t);
+  }
+
+  applyTheme = (t) => {
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("eh-site-theme", t); } catch (e) {}
+    this.setState({ theme: t });
+  };
+
+  toggleTheme = () => this.applyTheme(this.state.theme === "dark" ? "light" : "dark");
+
+  copyMail = () => {
+    const mail = "everyhandbook@gmail.com";
+    const done = () => {
+      this.setState({ copied: true });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ copied: false }), 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(mail).then(done, done);
+    else done();
+  };
+
+  saveContact = () => {
+    const vcf = [
+      "BEGIN:VCARD", "VERSION:3.0", "N:김태형;;;;",
+      "FN:김태형 (TaeHyung Kim)",
+      "TITLE:AI Transformation & Workflow Engineer",
+      "EMAIL;TYPE=INTERNET:everyhandbook@gmail.com",
+      "URL:https://everyhandbook.github.io/card/",
+      "NOTE:반복 업무를 AI로 줄이는 일 · AI 업무 자동화 · 사내 도구 제작",
+      "END:VCARD"
+    ].join("\r\n");
+    const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "taehyung-kim.vcf";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  renderVals() {
+    return {
+      copyMail: this.copyMail,
+      saveContact: this.saveContact,
+      copyLabel: this.state.copied ? "복사됨" : "복사",
+      toggleTheme: this.toggleTheme,
+      themeLabel: this.state.theme === "dark" ? "LIGHT" : "DARK",
+      showWork: this.props.showWork ?? true,
+      stack: ["Claude Code", "Codex (ChatGPT)", "Antigravity", "GitHub", "n8n", "Make", "Apps Script", "Google Cloud", "Firebase", "Supabase", "Slack", "Notion", "QGIS", "Hermes"],
+      projects: [
+        { id: "AX01", name: "자료조사 자동화 웹앱 2종", stack: "AI Studio · Cloud Run · Google Sheets",
+          desc: "검색어·자료 유형을 입력하면 신뢰 도메인 위주로 수집해 자동 정리. 국가유산팀·환경조경팀에서 운영." },
+        { id: "AX02", name: "보고서 작성 지원 기능 (SWOT·오류 검토)", stack: "Gemini · RAG",
+          desc: "자료 기반 SWOT 분석 초안 생성, 문서 오타·사실오류 검토. 지금의 보고서 초안 자동화로 이어졌습니다." },
+        { id: "P004", name: "AI 뉴스 요약 자동화 (일일 브리핑)", stack: "Apps Script · Cloud Functions · Make",
+          desc: "매일 20건 이상의 뉴스를 자동 수집·요약해 브리핑으로 전달." },
+        { id: "P024", name: "n8n 셀프호스팅 구축 + Make 마이그레이션", stack: "Google Cloud VM · n8n · Postgres",
+          desc: "Google Cloud VM에 n8n을 직접 구축하고 커스텀 도메인·HTTPS 적용, 기존 Make 워크플로우 이전." },
+        { id: "P009", name: "OCR 영수증 처리 자동화", stack: "Cloud Vision · Make · OpenAI",
+          desc: "영수증 형식과 무관하게 데이터를 추출·정리하는 OCR 자동화." },
+        { id: "P012", name: "인프런 업무자동화 강의 (Make + Apps Script + AI, 46강)", stack: "교육 콘텐츠",
+          desc: "업무 자동화 유료 강의 제작·운영. 2026년 11월 기준 평점 4.7, 수강생 60명. Zapier 기초, Make 공개 강의 포함 총 3개 교육 콘텐츠." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
