@@ -1,0 +1,59 @@
+/*
+  밝은/어두운 화면 전환(12/6). 원본 사이트의 다크 전환을 새 판에 되살린다.
+  - <html data-theme="light|dark">는 <head>의 인라인 스크립트가 첫 그림 전에 붙인다
+    (저장값 localStorage 「eh-site-theme」 → 없으면 시스템 설정 → 없으면 밝은 판).
+  - 다크 규칙은 모두 html[data-theme="dark"] 아래에만 둔다. 색은 kit의 팔레트 토큰(--p-*)만 갈아 끼운다.
+  - ref12 시안: 밝은 판의 미색 종이(#f6f4ee)·먹색 글자(#1c1b18)를 그대로 뒤집어, 다크는 먹색 바탕·미색 글자.
+    파란 기가 도는 원래 다크(#0b0e14) 대신 종이와 같은 따뜻한 검정으로 맞췄다.
+*/
+
+/* ───── 전환 버튼: 둥근 40px 칸, 해/달 아이콘(배치는 editorial.css의 .nav__end) ───── */
+.nav__theme {
+  display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; margin: 0;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+  cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.nav__theme:hover { color: var(--accent); border-color: currentColor; }
+.nav__theme svg { width: 17px; height: 17px; display: block; }
+.nav__theme .nav__theme-sun { display: none; }
+html[data-theme="dark"] .nav__theme .nav__theme-sun { display: block; }
+html[data-theme="dark"] .nav__theme .nav__theme-moon { display: none; }
+/* 폰·태블릿의 누르는 면은 44px */
+@media (max-width: 1023px) { .nav__theme { width: 44px; height: 44px; } }
+/* 스크립트가 없으면 전환이 안 되니 버튼도 두지 않는다 */
+@media (scripting: none) { .nav__theme { display: none; } }
+
+/* ───── 어두운 화면 팔레트: 먹색 바탕 + 미색 글자 ───── */
+html[data-theme="light"] { color-scheme: light; }   /* 시스템이 어두운 설정이어도 밝은 판을 고르면 스크롤바·폼도 밝게 */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --p-bg: #141310;
+  --p-surface: #1f1e1a;
+  --p-ink: #eeebe3;
+  --p-muted: #9f9b91;          /* 바탕 대비 약 7:1 */
+  --p-accent: #f0715a;         /* 글자·점으로 쓰는 빨강: 바탕 대비 약 6.5:1 */
+  --p-accent-ink: #141310;
+  --p-action: #eeebe3;         /* 버튼: 미색 바탕 + 먹색 글자(밝은 판의 반전) */
+  --p-action-ink: #141310;
+  /* 「일하는 방식」 띠: 밝은 판에선 미색 종이 위 먹색 띠, 어두운 판에선 먹색 위 미색 띠(반전의 반전) */
+  --p-inv-bg: #eeebe3;
+  --p-inv-surface: #e2ded4;
+  --p-inv-ink: #1c1b18;
+  --p-inv-muted: #67645c;
+  --p-inv-accent: #c8361f;
+  --p-inv-accent-ink: #f6f4ee;
+  --p-inv-action: #1c1b18;
+  --p-inv-action-ink: #f6f4ee;
+}
+
+/* 링크에 올렸을 때의 빨강 */
+html[data-theme="dark"] :is(.menu-col a, .footer ul a):hover { color: var(--accent); }
+
+/* 도구 아이콘 칸: 로고에 남색(ego lite)·보라(Make)·검정(GitHub·Codex) 단색이 섞여 있어 어두운 칸에선 안 보인다.
+   kit이 어두운 바탕에서 쓰는 방식 그대로, 칸만 미색 판으로 두고 로고는 원래 색 그대로(반전 없음) */
+html[data-theme="dark"] .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) {
+  --tile-bg: color-mix(in oklab, var(--ink) 94%, var(--bg)); --tile-line: transparent; color: var(--bg);
+  box-shadow: 0 1px 2px color-mix(in oklab, #000 50%, transparent);
+}
+html[data-theme="dark"] .ic-tile:not(.ic-tile--ink, .ic-tile--brand) .ic-ink { filter: none; }
+html[data-theme="dark"] .ic-tile:not(.ic-tile--ink, .ic-tile--brand) .ic-paper { filter: invert(1); }

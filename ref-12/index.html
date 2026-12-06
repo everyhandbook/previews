@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김태형 · 모두의 핸드북: AI 업무 자동화와 사내 도구 제작</title>
+<meta name="description" content="반복 업무를 AI로 줄이는 일을 합니다. 업무 흐름 분석부터 자동화 시범 구축, 사내 웹서비스 구현까지 직접 만들고, 반복 업무 줄이기 의뢰도 시범으로 받습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김태형 · 모두의 핸드북">
+<meta property="og:description" content="업무를 다시 설계하고, 필요한 도구를 직접 만듭니다. 반복 업무를 AI로 줄이는 의뢰도 받습니다.">
+<meta property="og:url" content="https://everyhandbook.github.io">
+<meta property="og:image" content="https://everyhandbook.github.io/assets/og-card-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://everyhandbook.github.io/assets/og-card-2026.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f4ee">
+<!-- 밝은/어두운 화면(12/6): 첫 그림 전에 <html data-theme>를 붙여 깜빡임이 없게 한다.
+     원본 사이트와 같은 저장 키(eh-site-theme) → 없으면 시스템 설정 → 없으면 밝은 판. 브라우저 막대 색(theme-color)도 함께 -->
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('eh-site-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#141310')}})()</script>
+<link rel="canonical" href="https://everyhandbook.github.io/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 한국어 글자: 제목은 Noto Serif KR, 본문은 Pretendard(한글·영문 함께 설계, 쓰인 글자 묶음만 받는 dynamic subset) — 12/5 사용자 결정.
+     ref12 시안: 첫 화면·섹션 제목의 굵은 산세리프는 Pretendard 800/700, 이탤릭 세리프 자리는 Noto Serif KR 400 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+/* ref12 잡지형 여백: 미색 종이 + 먹색 글자 + 빨강 점 하나. 다크 판 색은 assets/theme/theme.css */
+:root {
+  --p-bg: #f6f4ee; --p-surface: #ebe8df; --p-ink: #1c1b18; --p-muted: #67645c;
+  --p-accent: #c8361f; --p-accent-ink: #f6f4ee; --p-action: #1c1b18; --p-action-ink: #f6f4ee;
+  --p-inv-bg: #1c1b18; --p-inv-surface: #262520; --p-inv-ink: #f1eee6; --p-inv-muted: #a5a197;
+  --p-inv-accent: #f0715a; --p-inv-accent-ink: #1c1b18; --p-inv-action: #f1eee6; --p-inv-action-ink: #1c1b18;
+  --font-display: "Noto Serif KR", Georgia, serif;
+  --font-text: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+html[lang="ko"] { --font-display: "Noto Serif KR", Georgia, serif; --font-text: "Pretendard Variable", Pretendard, system-ui, sans-serif; }
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- 밝은/어두운 화면 전환 버튼과 어두운 판 색(12/6) -->
+<link rel="stylesheet" href="assets/theme/theme.css">
+<!-- ref12 편집 디자인(배치·글자 위계·여백). kit 규칙 위에 마지막으로 덮는다 -->
+<link rel="stylesheet" href="assets/theme/editorial.css">
+</head>
+<body>
+<!-- ref12 시안(잡지형 여백): 내용·링크·도구 15칸은 그대로, 배치와 겉모양만 바꿨다. 방향은 lab-ref/notes.md -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
+    <a class="nav__logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12 C13 7 21 14 29 11 C35 9 40 11 43 9 L43 33 C40 35 35 33 29 35 C21 38 13 31 5 36 Z" fill="currentColor"/><rect x="16" y="16" width="3.4" height="14" fill="var(--bg)"/><rect x="28.6" y="15" width="3.4" height="14" fill="var(--bg)"/><rect x="19.4" y="24" width="9.2" height="3.4" fill="var(--bg)"/></svg>모두의 핸드북</a>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <div class="nav__item"><a class="nav__link" href="#approach">소개</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tools">도구</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#work">작업 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">회사에서</p>
+              <a href="#work-report">보고서 초안 생성 도구<span>과업지시서에서 초안까지</span></a>
+              <a href="#work-hr">인력수급 전산화<span>요청부터 결재까지 한 흐름</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">개인으로</p>
+              <a href="#work-everyread">EveryRead<span>원서를 읽고 듣는 웹앱</span></a>
+              <a href="#work-youtube">유튜브 요약 자동화<span>저장하면 Notion에 요약</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#request">의뢰</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">프로젝트</a></div>
+    </nav>
+    <div class="nav__end">
+      <button class="nav__theme" type="button" data-theme-toggle aria-pressed="false" aria-label="어두운 화면" title="어두운 화면으로 보기">
+        <svg class="nav__theme-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="nav__theme-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="mailto:everyhandbook@gmail.com">메일로 문의하기<svg class="ed-arrow ed-arrow--ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      </div>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 첫 화면: 아주 큰 제목(산세리프 두 줄 + 세리프 한 줄) · 오른쪽 작은 사진과 두 단 소개 · 맨 아래 얇은 선과 한 줄 꼬리 -->
+  <section class="hero ed-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="ed-hero__main">
+        <h1 id="hero-h" class="ed-title"><span class="ed-title__sans">AI 업무</span> <span class="ed-title__sans">자동화와</span> <span class="ed-title__serif">사내 도구</span></h1>
+        <div class="ed-hero__aside">
+          <figure class="ed-hero__figure">
+            <div class="ed-hero__photo hero__media"><img src="assets/webapps/qgis-boundary.jpg" width="900" height="1392" alt="항공사진 위에 AI가 논과 숲의 경계를 다시 그은 QGIS 화면" fetchpriority="high" data-source="client" data-subject="QGIS 공간정보 작업 화면"></div>
+            <figcaption class="ed-hero__cap"><span class="ed-kicker"><span class="ed-pip" aria-hidden="true"></span>의뢰 · 시범 운영</span>만든 뒤 2주가 지나면 다시 확인합니다</figcaption>
+          </figure>
+          <p class="ed-hero__lead"><span class="ed-hero__hi"><b>김태형</b>입니다.</span> <span class="ed-hero__more">업무 흐름 분석부터 자동화 시범 구축, 사내 웹서비스 구현까지 직접 맡고, 2024년부터 개인·클라이언트 자동화 24건을 만들었습니다.</span></p>
+          <a class="ed-cta" href="mailto:everyhandbook@gmail.com">메일로 문의하기<svg class="ed-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+        </div>
+      </div>
+      <div class="ed-tail">
+        <span>업무를 다시 설계하고, 필요한 도구를 직접 만듭니다.</span>
+        <a class="ed-tail__link" href="#approach">소개<svg class="ed-arrow ed-arrow--down" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 일하는 방식: 화면 폭 반전 띠 위의 큰 세리프 한 문장(밝은 판은 먹색 띠, 다크는 미색 띠) -->
+  <section class="section ground-inverse ed-statement" id="approach" data-moment="word-highlight" aria-label="일하는 방식">
+    <div class="wrap">
+      <p class="t-label ed-label">일하는 방식</p>
+      <p class="mo-wh__text">공공 분야 6년 동안 조직이 일하는 방식을 익혔고, 지금은 AI 에이전트와 노코드, 스크립트, AI API를 묶어 <strong>실제로 돌아가는</strong> 자동화 시스템을 만듭니다.</p>
+    </div>
+  </section>
+
+  <!-- 도구: 편집 머리(큰 제목 + 오른쪽 설명) · 숫자 세 줄 · 둥근 상자 안 도구 15칸 -->
+  <section class="section ed-sec" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2 id="tools-h" class="ed-h2">엔지니어링 기업의 AI 전환 담당</h2>
+        <p class="ed-head__lede">업무 흐름 분석부터 PoC, 사내 웹서비스 구현까지 AI 전환 전 과정을 맡고 있습니다. 요즘은 보고서 초안 자동화가 중심입니다.</p>
+      </div>
+      <dl class="ed-facts">
+        <div><dt>AI·자동화 실무</dt><dd>2024년부터</dd></div>
+        <div><dt>공공 분야 실무</dt><dd>6년</dd></div>
+        <div><dt>운영 중인 사내 AI 웹서비스</dt><dd>3개</dd></div>
+      </dl>
+      <div class="ed-tools">
+        <p class="ed-tools__label"><span class="ed-pip" aria-hidden="true"></span>도구</p>
+        <ul class="ed-tools__grid">
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40 ic-land" data-icon="claude-code" src="assets/icons/claude-code.svg" alt="" width="40" height="25"></span><span class="ed-tool__name">Claude Code</span><span class="ed-tool__meta">에이전틱 도구</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40 ic-ink" data-icon="openai" src="assets/icons/openai.svg" alt="" width="39" height="40"></span><span class="ed-tool__name">Codex</span><span class="ed-tool__meta">에이전틱 도구</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="antigravity" src="assets/icons/antigravity.svg" alt="" width="40" height="37"></span><span class="ed-tool__name">Antigravity</span><span class="ed-tool__meta">에이전틱 도구</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="hermes-agent" src="assets/icons/hermes-agent.svg" alt="" width="40" height="40"></span><span class="ed-tool__name">Hermes</span><span class="ed-tool__meta">AI 에이전트</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40 ic-land" data-icon="ego-lite" src="assets/icons/ego-lite.svg" alt="" width="40" height="25"></span><span class="ed-tool__name">ego lite</span><span class="ed-tool__meta">AI 브라우저</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40 ic-ink" data-icon="github" src="assets/icons/github.svg" alt="" width="40" height="39"></span><span class="ed-tool__name">GitHub</span><span class="ed-tool__meta">코드 관리</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40 ic-tile--wide"><img loading="lazy" class="ic ic-40 ic-wide" data-icon="n8n" src="assets/icons/n8n.svg" alt="" width="40" height="21"></span><span class="ed-tool__name">n8n</span><span class="ed-tool__meta">워크플로 자동화</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40 ic-land" data-icon="si:make" src="assets/icons/make.svg" alt="" width="40" height="29"></span><span class="ed-tool__name">Make</span><span class="ed-tool__meta">노코드 자동화</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="si:googleappsscript" src="assets/icons/googleappsscript.svg" alt="" width="40" height="32"></span><span class="ed-tool__name">Apps Script</span><span class="ed-tool__meta">스크립트</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="google-cloud" src="assets/icons/google-cloud.svg" alt="" width="40" height="32"></span><span class="ed-tool__name">Google Cloud</span><span class="ed-tool__meta">서버와 배포</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40 ic-tall" data-icon="firebase" src="assets/icons/firebase.svg" alt="" width="32" height="40"></span><span class="ed-tool__name">Firebase</span><span class="ed-tool__meta">웹앱</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="supabase" src="assets/icons/supabase.svg" alt="" width="39" height="40"></span><span class="ed-tool__name">Supabase</span><span class="ed-tool__meta">데이터베이스</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="slack" src="assets/icons/slack.svg" alt="" width="40" height="40"></span><span class="ed-tool__name">Slack</span><span class="ed-tool__meta">알림</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="notion" src="assets/icons/notion.svg" alt="" width="38" height="40"></span><span class="ed-tool__name">Notion</span><span class="ed-tool__meta">자료 정리</span></li>
+          <li class="ed-tool"><span class="ic-tile ic-tile--40"><img loading="lazy" class="ic ic-40" data-icon="si:qgis" src="assets/icons/qgis.svg" alt="" width="40" height="40"></span><span class="ed-tool__name">QGIS</span><span class="ed-tool__meta">공간정보</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 만들고 있는 도구: 글과 화면이 좌우로 번갈아 놓이는 큰 행 4개 -->
+  <section class="section ed-sec" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2 id="work-h" class="ed-h2">만들고 있는 도구 4가지</h2>
+        <p class="ed-head__lede">회사에서는 업무 흐름 분석, 자동화 시범 구축, 웹서비스 구현의 3단계로 AI 전환을 진행하고, 개인적으로는 읽고 배우는 도구를 만듭니다.</p>
+      </div>
+      <ol class="ed-work">
+        <li class="ed-work__item" id="work-report">
+          <div class="ed-work__text"><p class="ed-kicker"><span class="ed-num">01</span>회사</p><h3 class="ed-h3">보고서 초안 생성 도구</h3><p>과업지시서를 올리면 자료 조사부터 회사 서식 출력까지 이어집니다.</p></div>
+          <figure class="ed-shot ed-shot--pages"><img src="assets/report/draft-pages.jpg" width="820" height="720" loading="lazy" alt="AI가 만든 국가유산 정비계획 보고서 초안 네 쪽: 장 도입부, 표, 지도 도판, 계획 도판" data-source="client" data-subject="보고서 초안 페이지"></figure>
+        </li>
+        <li class="ed-work__item" id="work-hr">
+          <div class="ed-work__text"><p class="ed-kicker"><span class="ed-num">02</span>회사</p><h3 class="ed-h3">인력수급 전산화</h3><p>요청부터 5단계 결재, 처리이력까지 한 흐름입니다.</p></div>
+          <figure class="ed-shot"><img src="assets/webapps/hr-staffing-v2.jpg" width="1400" height="678" loading="lazy" alt="인력수급 요청 목록과 결재 단계가 보이는 대시보드" data-source="client" data-subject="인력수급 대시보드"></figure>
+        </li>
+        <li class="ed-work__item" id="work-everyread">
+          <div class="ed-work__text"><p class="ed-kicker"><span class="ed-num">03</span>개인</p><h3 class="ed-h3">EveryRead 독서 웹앱</h3><p>영어 원서를 한국어로 읽고 듣는 리더입니다.</p><a class="ed-cta ed-cta--sm" href="https://everyread-demo.web.app">데모 보기<svg class="ed-arrow ed-arrow--ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
+          <figure class="ed-shot"><img src="assets/webapps/everyread-reader.jpg" width="1400" height="865" loading="lazy" alt="영어 원문과 한국어 번역이 카드로 나란히 놓인 EveryRead 화면" data-source="client" data-subject="EveryRead 화면"></figure>
+        </li>
+        <li class="ed-work__item" id="work-youtube">
+          <div class="ed-work__text"><p class="ed-kicker"><span class="ed-num">04</span>개인</p><h3 class="ed-h3">유튜브 요약 자동화</h3><p>저장한 영상의 타임라인별 요약이 Notion에 쌓입니다.</p></div>
+          <figure class="ed-shot"><img src="assets/webapps/youtube-notion-db.jpg" width="1400" height="684" loading="lazy" alt="유튜브 영상 요약이 쌓인 Notion 데이터베이스" data-source="client" data-subject="Notion 요약 데이터베이스"></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 의뢰: 편집 머리 · 왼쪽 세 단계 · 오른쪽 다이어그램 도판 -->
+  <section class="section ed-sec ed-sec--panel" id="request" aria-labelledby="request-h">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2 id="request-h" class="ed-h2">반복 업무 줄이기 의뢰</h2>
+        <p class="ed-head__lede">회사 일과 별개로, 매일 손으로 반복하는 일 하나를 AI로 줄이는 일을 시범으로 합니다. 엑셀 정리, 문자 보내기, 보고서 쓰기가 잘 맞습니다.</p>
+      </div>
+      <div class="ed-request">
+        <ol class="ed-steps">
+          <li><p class="ed-kicker"><span class="ed-num">01</span>시작 전</p><h3 class="ed-h4">먼저 듣습니다</h3><p>어떤 일을 얼마나 자주, 얼마나 오래 하시는지 듣고 될 만한 일일 때만 시작합니다.</p></li>
+          <li><p class="ed-kicker"><span class="ed-num">02</span>세 번</p><h3 class="ed-h4">나눠서 받습니다</h3><p>비용은 시작할 때, 해결됐을 때, 그 뒤에도 잘 쓰일 때로 나눠서 받습니다.</p></li>
+          <li><p class="ed-kicker"><span class="ed-num">03</span>2주 뒤</p><h3 class="ed-h4">다시 확인합니다</h3><p>실제로 쓰이는지 확인한 뒤 한 번 고쳐 드립니다.</p></li>
+        </ol>
+        <div class="ed-figure">
+          <div class="panel"><div class="dg" data-diagram='{"layout":"lanes","alt":"매일 반복하는 일 하나를 AI 자동화로 넘기면 엑셀 정리, 문자 발송, 보고서 초안이 따로 돌아갑니다.","ground":"none","motion":{"pulse":"none"},"input":{"label":"반복","icon":"ui:repeat","sub":"하루 1시간"},"core":{"label":"AI 자동화","icon":"ui:bot"},"lanes":[{"label":"엑셀","icon":"xlsx","done":true},{"label":"문자","icon":"ui:message-square","done":true},{"label":"보고서","icon":"docx","done":true,"sub":"10분"}]}'></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마친 프로젝트: 번호 붙은 여섯 칸(가는 선 위), 3열 → 2열 → 1열 -->
+  <section class="section ed-sec" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2 id="projects-h" class="ed-h2">마친 프로젝트 6건</h2>
+        <p class="ed-head__lede">완료했거나 운영 단계를 마친 개인·클라이언트 자동화와 사내 과제 중 일부입니다.</p>
+      </div>
+      <ol class="ed-projects">
+        <li><span class="ed-num">01</span><h3 class="ed-h4">자료조사 자동화 웹앱 2종</h3><p>검색어와 자료 유형을 넣으면 신뢰 도메인 위주로 모아 정리합니다. 국가유산팀과 환경조경팀이 씁니다.</p><p class="ed-stack">AI Studio · Cloud Run · Google Sheets</p></li>
+        <li><span class="ed-num">02</span><h3 class="ed-h4">보고서 작성 지원 기능</h3><p>자료를 바탕으로 SWOT 분석 초안을 만들고 오타와 사실 오류를 검토합니다. 지금의 보고서 초안 자동화로 이어졌습니다.</p><p class="ed-stack">Gemini · RAG</p></li>
+        <li><span class="ed-num">03</span><h3 class="ed-h4">AI 뉴스 일일 브리핑</h3><p>매일 20건 이상의 뉴스를 자동으로 모으고 요약해 브리핑으로 전달합니다.</p><p class="ed-stack">Apps Script · Cloud Functions · Make</p></li>
+        <li><span class="ed-num">04</span><h3 class="ed-h4">n8n 셀프호스팅과 Make 이전</h3><p>Google Cloud VM에 n8n을 직접 올리고 커스텀 도메인과 HTTPS를 붙인 뒤 기존 Make 워크플로를 옮겼습니다.</p><p class="ed-stack">Google Cloud VM · n8n · Postgres</p></li>
+        <li><span class="ed-num">05</span><h3 class="ed-h4">영수증 OCR 자동화</h3><p>영수증 형식과 상관없이 데이터를 뽑아 정리하는 OCR 자동화입니다.</p><p class="ed-stack">Cloud Vision · Make · OpenAI</p></li>
+        <li><span class="ed-num">06</span><h3 class="ed-h4"><a class="ed-titlelink" href="https://www.inflearn.com/course/make_apps_script_ai">인프런 업무자동화 강의<svg class="ed-arrow ed-arrow--ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></h3><p>Make, Apps Script, AI로 업무를 자동화하는 46강 입문 강의. 2026년 11월 기준 평점 4.7, 수강생 60명입니다.</p><p class="ed-stack">교육 콘텐츠</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- 마감: 첫 화면과 같은 큰 제목(산세리프 + 세리프) · 문의 버튼과 주소 복사 · 얇은 선 아래 꼬리 -->
+<footer class="footer ed-closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="ed-closing__cta">
+      <h2 id="close-h" class="ed-title ed-title--close"><span class="ed-title__sans">반복하는 일을</span> <span class="ed-title__serif">메일로 알려 주세요</span></h2>
+      <div class="ed-closing__side">
+        <p class="ed-closing__lede">어떤 일인지 편하게 적어 보내 주세요.</p>
+        <a class="btn btn--primary btn--xl" href="mailto:everyhandbook@gmail.com">메일로 문의하기<svg class="ed-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+        <div class="mail-copy">
+          <span class="mail-copy__addr" id="mail-addr">everyhandbook@gmail.com</span>
+          <button class="btn btn--secondary btn--sm" type="button" data-copy-mail aria-describedby="mail-addr">주소 복사</button>
+          <span class="mail-copy__status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ed-footer">
+      <div class="ed-footer__brand">
+        <a class="nav__logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12 C13 7 21 14 29 11 C35 9 40 11 43 9 L43 33 C40 35 35 33 29 35 C21 38 13 31 5 36 Z" fill="currentColor"/><rect x="16" y="16" width="3.4" height="14" fill="var(--bg)"/><rect x="28.6" y="15" width="3.4" height="14" fill="var(--bg)"/><rect x="19.4" y="24" width="9.2" height="3.4" fill="var(--bg)"/></svg>모두의 핸드북</a>
+        <p class="footer__lede">업무를 다시 설계하고, 필요한 도구를 직접 만듭니다.</p>
+      </div>
+      <!-- 12/6 사용자 결정: 「디지털 명함」(/card/)은 연락처 파일 옆(의뢰 열)에 둔다 -->
+      <div class="footer__col"><h3>의뢰</h3><ul><li><a href="#request">의뢰 방식</a></li><li><a href="assets/taehyung-kim.vcf" download>연락처 파일 받기</a></li><li><a href="/card/">디지털 명함</a></li></ul></div>
+      <div class="footer__col"><h3>채널</h3><ul><li><a href="https://www.inflearn.com/course/make_apps_script_ai">인프런 강의</a></li><li><a href="https://www.threads.com/@everyhandbook">Threads</a></li><li><a href="https://www.youtube.com/@everyhandbook">YouTube</a></li></ul></div>
+    </div>
+    <div class="ed-tail ed-tail--foot">
+      <span>&copy; 2026 김태형 · 모두의 핸드북</span>
+      <span>제품 이름과 로고는 각 소유자의 상표입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="빠른 실행">
+  <a class="btn btn--primary" href="mailto:everyhandbook@gmail.com">메일로 문의하기</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+  // F1: 메일 주소 복사(원본 사이트의 「복사/복사됨」 복원). 실패하면 주소를 선택해 두고 직접 복사하도록 알린다
+  document.querySelectorAll('[data-copy-mail]').forEach(btn => {
+    const box = btn.closest('.mail-copy');
+    const addr = box.querySelector('.mail-copy__addr');
+    const status = box.querySelector('.mail-copy__status');
+    let t;
+    const say = msg => { status.textContent = msg; clearTimeout(t); t = setTimeout(() => { status.textContent = ''; }, 2400); };
+    const pick = () => { const r = document.createRange(); r.selectNodeContents(addr); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    const fail = () => { pick(); say('주소를 선택해 두었습니다. 직접 복사해 주세요'); };
+    btn.addEventListener('click', () => {
+      const text = addr.textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => say('복사했습니다'), fail);
+      else fail();
+    });
+  });
+  // 밝은/어두운 화면 전환(12/6): 버튼은 상태를 aria-pressed로 알리고, 고른 값은 원본 사이트와 같은 키에 저장한다.
+  // 저장값이 없으면 시스템 설정이 바뀔 때 따라간다. kit이 처음 한 번만 계산하는 값(html의 data-tone, 다이어그램의 data-ground)도 함께 맞춘다
+  (() => {
+    const html = document.documentElement;
+    const btn = document.querySelector('[data-theme-toggle]');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const sys = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    const mark = dark => {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.title = dark ? '밝은 화면으로 보기' : '어두운 화면으로 보기';
+    };
+    const apply = t => {
+      const dark = t === 'dark';
+      html.setAttribute('data-theme', t);
+      html.dataset.tone = dark ? 'dark' : 'light';
+      if (meta) meta.setAttribute('content', dark ? '#141310' : '#f6f4ee');
+      document.querySelectorAll('.dg[data-ground]').forEach(el => { el.dataset.ground = dark ? 'dark' : 'light'; });
+      mark(dark);
+    };
+    mark(html.getAttribute('data-theme') === 'dark');
+    btn?.addEventListener('click', () => {
+      const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('eh-site-theme', t); } catch (e) {}
+      apply(t);
+    });
+    sys?.addEventListener?.('change', e => {
+      let saved = null;
+      try { saved = localStorage.getItem('eh-site-theme'); } catch (err) {}
+      if (saved !== 'dark' && saved !== 'light') apply(e.matches ? 'dark' : 'light');
+    });
+  })();
+  // ref12: 가운데 알약 메뉴에서 지금 보고 있는 섹션의 글자를 칠한다(레퍼런스의 「Home」 칸). 화면 가운데 줄에 걸린 섹션 기준
+  (() => {
+    const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link')];
+    const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const secs = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !secs.length) return;
+    const on = id => links.forEach(a => a.classList.toggle('is-current', a === map.get(id)));
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) on(e.target.id); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    secs.forEach(s => io.observe(s));
+    // 첫 화면·마감처럼 메뉴에 없는 곳에 오면 칠한 칸을 지운다
+    const off = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) on(null); }); }, { rootMargin: '-50% 0px -50% 0px' });
+    document.querySelectorAll('main > .hero, footer.ed-closing').forEach(s => off.observe(s));
+  })();
+</script>
+</body>
+</html>
