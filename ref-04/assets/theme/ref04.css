@@ -1,0 +1,257 @@
+/*
+  4번 레퍼런스 시안(12/6) — 「숫자 띠와 NOW」.
+  굵은 고딕 큰 제목 + 세리프 강조 말, 작은 고정폭 글씨의 직함 줄·숫자 띠·NOW 꼬리표, 옅은 점 격자.
+  - 이 파일은 index.html에서 theme.css 뒤에 읽는다. kit(system.css 등)은 고치지 않고 여기서 덮어쓴다.
+  - 밝은 판: 따뜻한 미색 종이 + 먹색 글자 + 먹색 주 버튼. 빨강은 번호·NOW·강조 점 같은 작은 표시에만.
+  - 다크 판: 먹색 바탕 + 미색 글자 + 미색 주 버튼(레퍼런스의 다크처럼 주 버튼이 밝게 뒤집힌다).
+  - kit의 「한 섹션 = 한 화면」 고정 높이를 풀어, 섹션은 내용만큼 흐르고 그림 틀은 자기 높이를 갖는다.
+*/
+
+/* ───── 1. 색과 글꼴 토큰 ───── */
+:root {
+  --p-bg: #f7f6f3; --p-surface: #efede8; --p-ink: #161618; --p-muted: #66655f;
+  --p-accent: #c4291f; --p-accent-ink: #ffffff;           /* 글자로 쓰는 빨강: 바탕 대비 5.3:1 */
+  --p-action: #161618; --p-action-ink: #f7f6f3;           /* 주 버튼 = 먹색 */
+  --p-inv-bg: #161618; --p-inv-surface: #202023; --p-inv-ink: #f2f1ed; --p-inv-muted: #a3a29c;
+  --p-inv-accent: #ff6a55; --p-inv-accent-ink: #161618; --p-inv-action: #f2f1ed; --p-inv-action-ink: #161618;
+  --font-display: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-serif: "Noto Serif KR", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Nanum Gothic Coding", ui-monospace, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --r-btn: 10px;
+  --r4-pad: clamp(80px, 9vw, 136px);      /* 섹션 위아래 여백 */
+  --r4-dot: color-mix(in oklab, var(--p-ink) 13%, transparent);
+}
+html[lang="ko"] { --font-display: "Pretendard Variable", Pretendard, system-ui, sans-serif; }
+html[data-theme="dark"] {
+  --p-bg: #121214; --p-surface: #1b1b1e; --p-ink: #efeee9; --p-muted: #9d9c96;   /* 회색 글자 바탕 대비 6.8:1 */
+  --p-accent: #ff6a55; --p-accent-ink: #121214;
+  --p-action: #efeee9; --p-action-ink: #121214;
+  --p-inv-bg: #0c0c0e; --p-inv-surface: #18181b; --p-inv-ink: #efeee9; --p-inv-muted: #9d9c96;
+  --p-inv-accent: #ff6a55; --p-inv-accent-ink: #121214; --p-inv-action: #efeee9; --p-inv-action-ink: #121214;
+  --r4-dot: color-mix(in oklab, #efeee9 12%, transparent);
+}
+::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+
+/* 세리프 강조 말(제목 속): 한글 세리프에는 기울임꼴이 없어 기울이지 않고, 굵기 대비로 가른다 */
+.r4-serif { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; }
+
+/* ───── 2. 고정 높이 풀기: 섹션은 내용만큼, 위아래 같은 여백 ───── */
+:root main > section.section:not(.r4-hero),
+:root footer.closing.footer {
+  height: auto; min-height: 0; display: block;
+  padding: var(--r4-pad) 0 0;
+}
+:root main > section.section:not(.r4-hero) > .wrap,
+:root footer.closing.footer > .wrap { height: auto; min-height: 0; display: flex; flex-direction: column; }
+:root main > section.section > .wrap > .fill,
+:root main > section.section > .wrap > .grid > .fill { flex: none; }
+:root footer.closing.footer > .wrap { display: grid; grid-template-rows: auto auto; row-gap: var(--r4-pad); }
+:root footer.closing.footer { padding-bottom: var(--s-7); }
+main > section.section:last-child { padding-bottom: 0; }
+
+/* ───── 3. 메뉴줄 ───── */
+.nav__logo { font: 700 18px/1 var(--font-text); letter-spacing: -0.02em; }
+.nav__logo svg { width: 26px !important; height: 26px !important; }
+.nav__actions .btn--primary { border-radius: 999px; }
+.nav__theme { border-radius: 999px; }
+
+/* ───── 4. 버튼: 먹색 주 버튼 + 테두리만 있는 보조 버튼 ───── */
+.btn { font-weight: 600; letter-spacing: -0.01em; }
+.btn--secondary.r4-btn-ghost, .closing__cta .btn--secondary { background: transparent; border-color: var(--line-strong); }
+.btn--secondary.r4-btn-ghost:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+
+/* ───── 5. 첫 화면 ───── */
+:root main > section.r4-hero {
+  height: auto; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  padding: calc(var(--nav) + clamp(28px, 5.4vh, 56px)) 0 clamp(20px, 3.4vh, 36px);
+}
+.r4-hero > .wrap > .hero-text { height: auto; }
+:root main > section.r4-hero > .wrap { flex: 1 0 auto; height: auto; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-6); }
+/* 옅은 점 격자: 오른쪽 위에서 가장 진하고 왼쪽 아래로 사라진다(글자 밑은 거의 비운다) */
+.r4-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--r4-dot) 1px, transparent 1.4px);
+  background-size: 20px 20px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 30%, #000 0%, rgba(0,0,0,.55) 45%, transparent 80%);
+          mask-image: radial-gradient(ellipse 70% 80% at 80% 30%, #000 0%, rgba(0,0,0,.55) 45%, transparent 80%);
+}
+.r4-hero .hero__grid { align-items: center; align-content: center; }
+@media (min-width: 1024px) {
+  .r4-hero .hero__grid { grid-template-rows: minmax(0, 1fr); }
+  .r4-hero .hero__text { grid-column: 1 / span 7; grid-row: 1; align-self: center; display: block; }
+  .r4-hero .hero__text > .hero__lead { margin-top: var(--s-5); }
+  .r4-hero .hero__media { grid-column: 9 / -1; grid-row: 1; align-self: stretch; height: auto; min-height: 420px; max-height: 720px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .r4-hero .hero__text { grid-column: 1 / span 8; }
+  .r4-hero .hero__media { grid-column: 9 / -1; }
+}
+
+/* 직함 줄: 작은 고정폭, 가운뎃점으로 이음 */
+.r4-roles { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; font: 500 13px/1.5 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+.r4-roles > span + span::before { content: "·"; margin-inline: 10px; color: color-mix(in oklab, var(--muted) 60%, transparent); }
+.r4-roles > span:first-child { color: var(--ink); }
+
+/* 제목: 굵은 고딕 + 세리프 강조 말. 끝에 빨강 점 하나(사이트의 빨강을 작은 표시로) */
+.r4-hero .hero__text > .r4-roles + h1 { margin-top: clamp(16px, 2.6vh, 28px); }
+.r4-hero h1 {
+  font-family: var(--font-text); font-weight: 800;
+  font-size: clamp(40px, min(6.1vw, 10.6vh), 96px); line-height: 1.06; letter-spacing: -0.042em;
+  text-wrap: balance; max-width: 12em;
+}
+.r4-hero h1 .r4-serif { font-weight: 500; letter-spacing: -0.03em; }
+.r4-hero h1 .r4-serif::after {
+  content: ""; display: inline-block; width: .13em; height: .13em; margin-left: .07em; border-radius: 50%;
+  background: var(--accent); vertical-align: baseline;
+}
+
+/* 소개: 회색 문장 속 핵심 성과만 먹색 굵게 */
+.r4-hero .hero__lead { color: var(--muted); font-size: clamp(17px, .5vw + 13px, 20px); line-height: 1.62; max-width: 44ch; }
+.r4-hero .hero__lead strong, .r4-hero .hero__lead .hero__name { color: var(--ink); font-weight: 650; }
+.r4-hero .hero__lead strong { white-space: nowrap; }   /* 「자동화 / 24건」처럼 숫자만 다음 줄로 떨어지지 않게 */
+.r4-hero .hero__text > .btn-row { margin-top: clamp(20px, 3.6vh, 36px); gap: 10px; flex-wrap: wrap; }
+.r4-hero .btn-row .btn { height: 48px; padding-inline: 20px; font-size: 15px; }
+
+/* 숫자 띠: 사이트에 있는 숫자만, 작은 고정폭 한 줄 */
+.r4-figures { display: flex; flex-wrap: wrap; gap: 6px 0; margin: clamp(20px, 3.4vh, 32px) 0 0; padding: 0; list-style: none;
+  font: 400 12.5px/1.6 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+.r4-figures > li + li::before { content: "·"; margin-inline: 10px; color: color-mix(in oklab, var(--muted) 55%, transparent); }
+
+/* NOW 꼬리표: 지금 만드는 것 */
+.r4-now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0; font: 400 12.5px/1.6 var(--font-mono); color: var(--muted); }
+.r4-now__tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); color: var(--accent);
+  font: 500 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em;
+}
+.r4-now__tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: r4-blink 2.4s ease-in-out infinite; }
+@keyframes r4-blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .r4-now__tag::before { animation: none; } }
+.r4-now a { display: inline-block; padding-block: 3px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.r4-now a:hover { text-decoration-color: currentColor; }
+.r4-now__rest::before { content: "— "; }
+
+/* 항공사진: 바깥 틀 안에 사진이 한 겹 더 든 카드(틀 12px) */
+.r4-hero .hero__media {
+  border-radius: 22px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 4%, transparent), 0 24px 60px -32px color-mix(in oklab, #000 35%, transparent);
+}
+/* 사진은 틀보다 아래로 48px 길게 두고 그만큼을 잘라 낸다: 좁은 틀에서 원본 아래 끝의 축척 막대(「20 m」)가 안내 카드 옆으로 비어져 나와서 */
+.r4-hero .hero__media > img { inset: 10px auto auto 10px; width: calc(100% - 20px); height: calc(100% - 20px + 48px);
+  clip-path: inset(0 0 48px 0 round 14px); }
+.r4-hero .ly-float { left: 22px; bottom: 22px; width: min(290px, calc(100% - 44px)); border-radius: 12px; }
+.r4-hero .ly-float__row { font: 400 12px/1.4 var(--font-mono); }
+
+/* 아래로 알약: 첫 화면 맨 아래 가운데. 낮은 화면·폰에서는 내용과 다투므로 뺀다 */
+.r4-scroll {
+  grid-row: 2; justify-self: center; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 12px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: color-mix(in oklab, var(--bg) 80%, transparent);
+  font: 400 12px/1 var(--font-mono); color: var(--muted); text-decoration: none; letter-spacing: .02em;
+}
+.r4-scroll svg { width: 12px; height: 12px; }
+.r4-scroll:hover { color: var(--ink); border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+@media (max-width: 1023px), (max-height: 819px) { .r4-scroll { display: none; } }
+
+/* 태블릿·폰: 글 → 사진(4:3 고정, 남은 화면을 채우려 늘어나지 않음) */
+@media (max-width: 1023px) {
+  :root main > section.r4-hero { min-height: 0; padding-bottom: 0; }
+  .r4-hero .hero__grid { align-items: stretch; }   /* 세로로 쌓을 때 사진 틀이 폭을 다 갖게 */
+  .r4-hero .hero__media { flex: none; height: auto; aspect-ratio: 4 / 3; min-height: 0; margin-top: var(--s-7); }
+  .r4-hero h1 { max-width: none; }
+}
+@media (max-width: 639px) {
+  .r4-hero h1 { font-size: clamp(38px, 10.6vw, 48px); line-height: 1.1; letter-spacing: -0.04em; }
+  .r4-hero .hero__media { aspect-ratio: 1 / 1; }
+  /* kit은 폰에서 버튼 줄을 세로로 쌓고 보조 버튼을 밑줄 글자로 바꾼다. 여기서는 주 버튼 한 줄 + 보조 버튼 둘을 반씩 */
+  .r4-hero .btn-row { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+  .r4-hero .btn-row .btn { flex-shrink: 0; height: 48px; }
+  .r4-hero .btn-row .btn--primary { flex: 1 0 100%; }
+  .r4-hero .btn-row .r4-btn-ghost { flex: 1 1 0; min-width: 0; padding-inline: 12px; text-decoration: none; border-color: var(--line-strong); }
+  /* 숫자 띠: 줄이 꺾여도 줄 머리에 가운뎃점이 오지 않게, 폰에서는 항목마다 앞에 작은 점 */
+  .r4-figures { gap: 4px 16px; }
+  .r4-figures > li { display: inline-flex; align-items: center; gap: 8px; }
+  .r4-figures > li::before, .r4-figures > li + li::before { content: ""; margin: 0; width: 4px; height: 4px; border-radius: 50%; background: color-mix(in oklab, var(--muted) 70%, transparent); flex: none; }
+  /* NOW 줄: 꼬리표 + 링크 한 줄, 설명은 그 아래 링크 줄에 맞춰서 */
+  .r4-now__rest { flex-basis: 100%; padding-left: 64px; }
+  .r4-now__rest::before { content: none; }
+  .r4-roles > span:nth-child(2) { display: none; }   /* 폰: 직함 줄이 두 줄로 꺾이지 않게 셋 중 가운데를 뺀다 */
+  .r4-roles > span:nth-child(3)::before { content: "·"; margin-inline: 10px; }
+}
+
+/* ───── 6. 섹션 공통: 번호 꼬리표 · 굵은 고딕 제목 · 고정폭 메타 ───── */
+.r4-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 var(--s-5); font: 500 12.5px/1 var(--font-mono); color: var(--muted); letter-spacing: .04em; }
+.r4-eyebrow > span { color: var(--accent); }
+.r4-eyebrow::after { content: ""; width: 56px; height: 1px; background: var(--line-strong); }
+.stack-6 > .r4-eyebrow { margin-bottom: 0; }
+.stack-6 > .r4-eyebrow + h2 { margin-top: var(--s-5); }
+
+main h2, footer h2 { font-family: var(--font-text); font-weight: 750; font-size: clamp(30px, 2.3vw + 21px, 54px); line-height: 1.12; letter-spacing: -0.035em; }
+.section-head p, .t-lead { color: var(--muted); }
+.section-head p { font-size: var(--t-lead); }
+
+/* 목록 행(만들고 있는 도구·의뢰 방식·마친 프로젝트): 제목 고딕 굵게, 오른쪽 값과 쓴 도구 줄은 고정폭 */
+:is(#work, #request, #projects) .rows__name { font-family: var(--font-text); font-weight: 650; font-size: clamp(18px, .3vw + 15px, 20px); line-height: 1.35; letter-spacing: -0.02em; }
+:is(#work, #request, #projects) .rows > li > p:not(.muted) { color: var(--muted); }
+.rows__value, :is(#work, #request) .rows__value { font: 400 12.5px/1.6 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+#projects .rows > li > p.muted { font: 400 12.5px/1.6 var(--font-mono); color: var(--muted); margin-top: var(--s-2); }
+#projects .rows__name .link { color: inherit; }
+
+/* 일하는 방식: 굵은 고딕 문장, 「실제로 돌아가는」만 세리프 + 빨강 */
+#approach { padding-bottom: 0; }
+#approach .mo-wh__text { font-family: var(--font-text); font-weight: 700; font-size: clamp(28px, 2.4vw + 18px, 52px); line-height: 1.28; letter-spacing: -0.035em; max-width: 24em; }
+#approach .mo-wh__text strong { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; }
+
+/* 도구: 왼쪽 숫자 세 줄을 「세리프 숫자 + 고정폭 이름」으로(레퍼런스의 큰 숫자 + 작은 설명 줄) */
+#tools .rows > li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: baseline; padding-block: var(--s-4); }
+#tools .rows > li:first-child { padding-top: var(--s-2); }
+#tools .rows__value { grid-column: 1; grid-row: 1; text-align: left; font: 500 clamp(26px, 1vw + 20px, 34px)/1.1 var(--font-serif); color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; max-width: none; }
+#tools .rows__name { grid-column: 2; grid-row: 1; font: 400 12.5px/1.5 var(--font-mono); color: var(--muted); }
+@media (max-width: 479px) { #tools .rows > li { grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); } }
+/* 도구 칸: 이름 고딕 굵게, 쓰임새는 고정폭 */
+#tools .ic-cell__name { font-weight: 650; letter-spacing: -0.01em; }
+#tools .ic-cell__meta { font: 400 11.5px/1.5 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+#tools .ic-grid--mosaic { border-radius: 18px; }
+#tools > .wrap > .grid { row-gap: var(--s-8); }
+
+/* 만들고 있는 도구: 검정 띠를 빼고 같은 바탕. 사진은 틀 안의 카드(레퍼런스의 작업 카드) */
+#work .frame--photo {
+  position: relative; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+}
+#work .frame--photo > .frame__img { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); border-radius: 12px; }
+@media (min-width: 1024px) { #work .frame--fill { height: auto; min-height: 0; aspect-ratio: 5 / 4; align-self: start; } }
+@media (max-width: 1023px) { #work .grid.fill > .frame--fill { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+@media (max-width: 639px) { #work .frame--fill { --ratio: auto; } }
+[data-peek-to] .rows__name::after { background: var(--accent); }
+
+/* 의뢰: 다이어그램 틀도 같은 카드 */
+#request .frame { border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow: hidden; }
+@media (min-width: 1024px) { #request .frame--fill { height: auto; min-height: 0; aspect-ratio: 5 / 4; align-self: start; } #request .panel { --p-h: 100%; height: 100%; } }
+@media (min-width: 640px) and (max-width: 1023px) { #request .grid.fill > .frame--fill { flex: none; height: 420px; min-height: 0; } #request .panel { --p-h: 100%; } }
+
+/* ───── 7. 마감: 첫 화면과 같은 큰 제목, 먹색 버튼, 고정폭 주소 ───── */
+.closing__cta { gap: var(--s-5); }
+.closing__cta h2 { font-weight: 800; font-size: clamp(38px, 4.4vw + 14px, 80px); line-height: 1.08; letter-spacing: -0.042em; max-width: 14em; }
+.closing__cta h2 .r4-serif { font-weight: 500; }
+.closing__cta .section-head { gap: var(--s-5); }
+.closing__cta > .btn--xl, :root .closing__cta.close--type > .btn--xl:not(.btn--wide) {
+  margin-top: var(--s-5); width: auto; align-self: flex-start; height: 56px; padding-inline: 28px;
+  font: 600 17px/1 var(--font-text); letter-spacing: -0.01em; border-radius: 999px;
+}
+.closing__cta .mail-copy { margin-top: var(--s-2); }
+.closing__cta .mail-copy__addr { font: 500 14px/1.4 var(--font-mono); color: var(--ink); }
+.closing__cta .mail-copy__status { font-family: var(--font-mono); font-size: 12.5px; }
+.closing__links { border-top: 1px solid var(--line); padding-top: var(--s-7); }
+.closing__links .footer__lede { font: 600 var(--t-lead)/1.45 var(--font-text); letter-spacing: -0.02em; }
+.footer__col h3 { font: 500 12px/1.4 var(--font-mono); color: var(--muted); letter-spacing: .04em; }
+.footer__legal { font-family: var(--font-mono); font-size: 12px; }
+@media (max-width: 639px) {
+  .closing__cta > .btn--xl, :root .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: 100%; height: 52px; }
+}
+
+/* 다크: 도구 칸 미색 판이 먹색 바탕에서 너무 뜨지 않게 한 단계 낮춘다 */
+html[data-theme="dark"] .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) { --tile-bg: color-mix(in oklab, var(--ink) 88%, var(--bg)); }
+html[data-theme="dark"] .r4-hero .hero__media { box-shadow: 0 30px 80px -40px #000; }
