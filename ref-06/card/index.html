@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김태형 · 모두의 핸드북 — 반복 업무를 AI로 줄여 드립니다</title>
+<meta name="description" content="매일 손으로 반복하는 일을 AI로 줄여 드립니다. 먼저 듣고, 될 만한 일일 때만 시작합니다. 김태형 · 모두의 핸드북.">
+<meta name="theme-color" content="#F2F1ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230B0E14'/%3E%3Cg transform='translate(0 1.5)'%3E%3Cpath d='M5 12 C13 7 21 14 29 11 C35 9 40 11 43 9 L43 33 C40 35 35 33 29 35 C21 38 13 31 5 36 Z' fill='%23F2F1ED'/%3E%3Crect x='16' y='16' width='3.4' height='14' fill='%230B0E14'/%3E%3Crect x='28.6' y='15' width='3.4' height='14' fill='%230B0E14'/%3E%3Crect x='19.4' y='24' width='9.2' height='3.4' fill='%230B0E14'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="김태형 · 모두의 핸드북">
+<meta property="og:description" content="매일 손으로 반복하는 일을 AI로 줄여 드립니다. 먼저 듣고, 될 만한 일일 때만 시작합니다.">
+<meta property="og:url" content="https://everyhandbook.github.io/card/">
+<meta property="og:image" content="https://everyhandbook.github.io/assets/og-card-ivory.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="700">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://everyhandbook.github.io/assets/og-card-ivory.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:ital,wght@0,400;0,600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F2F1ED; --fg: #0B0E14; }
+  html[data-theme="dark"] { --bg: #0B0E14; --fg: #F2F1ED; }
+  html, body { margin: 0; background: var(--bg); }
+  body { font-family: 'IBM Plex Sans KR', sans-serif; -webkit-font-smoothing: antialiased; color: var(--fg); }
+  a { color: var(--fg); text-decoration: none; }
+  ::selection { background: #E03A24; color: #F2F1ED; }
+  .fg60 { color: color-mix(in srgb, var(--fg) 60%, transparent); }
+  .fg55 { color: color-mix(in srgb, var(--fg) 55%, transparent); }
+  .fg50 { color: color-mix(in srgb, var(--fg) 50%, transparent); }
+  .fg45 { color: color-mix(in srgb, var(--fg) 45%, transparent); }
+  .fg40 { color: color-mix(in srgb, var(--fg) 40%, transparent); }
+  .hr { border-color: color-mix(in srgb, var(--fg) 20%, transparent) !important; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: color-mix(in srgb, var(--fg) 5%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); min-height: 44px; box-sizing: border-box; transition: background 180ms ease-out, border-color 180ms ease-out; }
+  .row:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); border-color: #E03A24; }
+  .save { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px; background: var(--fg); cursor: pointer; min-height: 44px; box-sizing: border-box; border: 0; width: 100%; transition: background 180ms ease-out; font-family: inherit; }
+  .save:hover { background: #E03A24; }
+  .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #E03A24; }
+  .val { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--fg); word-break: break-all; }
+  .toggle { cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: color-mix(in srgb, var(--fg) 60%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); background: none; padding: 6px 10px; transition: color 180ms ease-out, border-color 180ms ease-out; }
+  .toggle:hover { color: #E03A24; border-color: #E03A24; }
+  .arrow { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #E03A24; flex: none; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid; }
+  .fact { padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid; min-width: 0; }
+  .fact:first-child { border-left: 0; }
+  .num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+  .cap { font-size: 12px; line-height: 1.5; word-break: keep-all; }
+</style>
+<script>
+  (function () {
+    var t = "light";
+    try { t = localStorage.getItem("eh-site-theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+<main style="min-height: 100vh; display: flex; justify-content: center;">
+  <div style="width: 100%; max-width: 480px; padding: 40px 28px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px;">
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <svg width="88" height="52" viewBox="0 0 48 48" aria-label="핸드북">
+        <path d="M5 12 C13 7 21 14 29 11 C35 9 40 11 43 9 L43 33 C40 35 35 33 29 35 C21 38 13 31 5 36 Z" style="fill: var(--fg)"></path>
+        <rect x="16" y="16" width="3.4" height="14" style="fill: var(--bg)"></rect>
+        <rect x="28.6" y="15" width="3.4" height="14" style="fill: var(--bg)"></rect>
+        <rect x="19.4" y="24" width="9.2" height="3.4" style="fill: var(--bg)"></rect>
+      </svg>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="fg45" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.26em;">DIGITAL CARD</div>
+        <button class="toggle" id="theme" type="button">DARK</button>
+      </div>
+    </div>
+
+    <div class="hr" style="display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid; padding-bottom: 28px;">
+      <h1 style="font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--fg); margin: 0;">TAEHYUNG<br>KIM</h1>
+      <div class="fg60" style="font-size: 17px; font-weight: 500; letter-spacing: 0.02em;">김태형</div>
+      <div style="font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 600; line-height: 1.5; color: var(--fg); margin-top: 6px; word-break: keep-all;">매일 손으로 반복하는 일을<br>AI로 줄여 드립니다.</div>
+      <div class="fg55" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; line-height: 1.6;">AI Transformation &amp; Workflow Engineer</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="font-size: 16px; line-height: 1.75; color: var(--fg); text-wrap: pretty; word-break: keep-all;">엑셀 정리, 문자 보내기, 보고서 쓰기처럼 손으로 반복하는 일을 먼저 듣습니다. 될 만한 일일 때만 시작하고, 비용은 한 번에 받지 않고 진행 단계에 맞춰 나눠서 받습니다.</div>
+      <div class="fg60" style="font-size: 14px; line-height: 1.7; word-break: keep-all;">예: 하루 1시간 걸리던 정리를 10분으로.</div>
+    </div>
+
+    <div class="facts hr">
+      <div class="fact hr">
+        <div class="num">3년차</div>
+        <div class="fg55 cap">AI·자동화 실무 (2024~)</div>
+      </div>
+      <div class="fact hr">
+        <div class="num">24건+</div>
+        <div class="fg55 cap">자동화·AI 프로젝트</div>
+      </div>
+      <div class="fact hr">
+        <div class="num">6년</div>
+        <div class="fg55 cap">공공 분야 실무</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+
+      <div class="row" id="mail" role="button" tabindex="0" style="cursor: pointer;">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1;">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+            <div class="lbl">MAIL · 문의</div>
+            <div id="copyLabel" class="fg50" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; flex: none;">복사</div>
+          </div>
+          <div class="val">everyhandbook@gmail.com</div>
+          <div class="fg60" style="font-size: 13px; line-height: 1.6; word-break: keep-all;">어떤 일을 반복하고 계신지 편하게 적어 보내 주세요.</div>
+        </div>
+      </div>
+
+      <a class="hr" href="https://everyhandbook.github.io" style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid; min-height: 44px; box-sizing: border-box; text-decoration: none;">
+        <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #E03A24;">SITE</div>
+          <div style="font-size: 16px; font-weight: 500; color: var(--fg);">만든 것들 보기</div>
+          <div class="fg60" style="font-family: 'JetBrains Mono', monospace; font-size: 13px;">everyhandbook.github.io</div>
+        </div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #E03A24; flex: none;">↗</div>
+      </a>
+
+      <a class="row" href="https://www.inflearn.com/course/make_apps_script_ai" target="_blank" rel="noopener">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1;">
+          <div class="lbl">COURSE · 인프런</div>
+          <div style="font-size: 16px; font-weight: 500; color: var(--fg); word-break: keep-all;">업무자동화, 이 강의 하나로 끝!</div>
+          <div class="fg60" style="font-size: 13px; line-height: 1.6;">Make + Apps Script + AI · 46강 · 2026년 11월 기준 평점 4.7, 수강생 60명</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+      <a class="row" href="https://www.threads.com/@everyhandbook" target="_blank" rel="noopener">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1;">
+          <div class="lbl">THREADS</div>
+          <div style="font-size: 16px; font-weight: 500; color: var(--fg);">김태형 | 모두의 핸드북</div>
+          <div class="fg60" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; word-break: break-all;">@everyhandbook</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+    </div>
+
+    <button class="save" id="save" type="button">
+      <span style="font-size: 16px; font-weight: 600; color: var(--bg);">연락처 저장</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: color-mix(in srgb, var(--bg) 55%, transparent);">.VCF</span>
+    </button>
+
+    <div class="hr" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid; padding-top: 20px;">
+      <div class="fg40" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em;">Currently at Engineering Company</div>
+      <div class="fg40" style="font-size: 13px; font-weight: 500;">모두의 핸드북</div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  var MAIL = "everyhandbook@gmail.com";
+  var label = document.getElementById("copyLabel");
+  var t;
+
+  var themeBtn = document.getElementById("theme");
+  function syncBtn() {
+    themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "LIGHT" : "DARK";
+  }
+  syncBtn();
+  themeBtn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("eh-site-theme", next); } catch (e) {}
+    syncBtn();
+  });
+
+  function copied() {
+    label.textContent = "복사됨";
+    clearTimeout(t);
+    t = setTimeout(function () { label.textContent = "복사"; }, 1800);
+  }
+
+  function copy() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(MAIL).then(copied, copied);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = MAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      copied();
+    }
+  }
+
+  var mail = document.getElementById("mail");
+  mail.addEventListener("click", copy);
+  mail.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); }
+  });
+
+  document.getElementById("save").addEventListener("click", function () {
+    var vcf = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:김태형;;;;",
+      "FN:김태형 (TaeHyung Kim)",
+      "ORG:모두의 핸드북",
+      "TITLE:AI Transformation & Workflow Engineer",
+      "EMAIL;TYPE=INTERNET:" + MAIL,
+      "URL:https://everyhandbook.github.io/card/",
+      "NOTE:반복 업무를 AI로 줄이는 일 · AI 업무 자동화 · 사내 도구 제작",
+      "END:VCARD"
+    ].join("\r\n");
+    var blob = new Blob(["\ufeff" + vcf], { type: "text/vcard;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "taehyung-kim.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+})();
+</script>
+</body>
+</html>

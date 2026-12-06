@@ -1,0 +1,272 @@
+/*
+  ref-06 시안(12/6) — 레퍼런스 6번 「연락 뒤 기대치」의 톤과 구성.
+  - 미색 종이 + 아주 옅은 점(히어로·마감에만), 빨간 고정폭 꼬리표, 세리프 큰 제목과 빨간 마침표,
+    회색 소개 문단, 초록 점 상태 줄, 채운 버튼·테두리 버튼·밑줄 링크, 버튼 아래 기대치 한 줄, 고정폭 목록 상자.
+  - kit(system.css)·페이지 <style>·theme.css 뒤에 읽혀 겉모양만 덮는다. 다크 규칙은 html[data-theme="dark"] 아래에.
+  - kit의 「한 섹션 = 한 화면」 높이 고정은 끈다. 레퍼런스는 내용만큼 흐르는 문서이고, 낮고 넓은 화면(1830×730)에서도 눌리지 않게.
+*/
+
+/* ───── 1. 색과 글꼴 토큰 ───── */
+:root {
+  --p-bg: #f8f7f3; --p-surface: #f0eee8; --p-ink: #1b1a17; --p-muted: #5f5c55;
+  --p-accent: #c0391f;          /* 글자용 빨강: 미색 바탕 대비 5.1:1 */
+  --p-accent-ink: #f8f7f3;
+  --p-action: #1b1a17; --p-action-ink: #f8f7f3;   /* 레퍼런스처럼 채운 버튼은 먹색 */
+  --p-inv-bg: #1b1a17; --p-inv-surface: #24231f; --p-inv-ink: #f3f1ea; --p-inv-muted: #a8a59c;
+  --p-inv-accent: #f0704f; --p-inv-accent-ink: #1b1a17; --p-inv-action: #f3f1ea; --p-inv-action-ink: #1b1a17;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, Menlo, Consolas, monospace;
+  --r6-ok: #1f9a50;             /* 상태 점 초록 */
+  --r6-dot: color-mix(in oklab, var(--p-ink) 13%, transparent);   /* 바탕 점 */
+  --r6-rule: color-mix(in oklab, var(--p-ink) 14%, transparent);  /* 상자 선 */
+  --r6-pad: clamp(80px, 8vw, 128px);                               /* 섹션 위아래 */
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;              /* 직각 */
+}
+html[data-theme="dark"] {
+  --p-bg: #131311; --p-surface: #1c1b18; --p-ink: #eeece5; --p-muted: #a29f96;   /* 회색 글자 바탕 대비 7.0:1 */
+  --p-accent: #f07052;          /* 글자용 빨강을 한 단계 밝게: 바탕 대비 6.4:1 */
+  --p-accent-ink: #131311;
+  --p-action: #eeece5; --p-action-ink: #131311;   /* 레퍼런스 다크처럼 채운 버튼은 미색 바탕·먹색 글자 */
+  --p-inv-bg: #0d0d0c; --p-inv-surface: #1c1b18; --p-inv-ink: #eeece5; --p-inv-muted: #a29f96;
+  --p-inv-accent: #f07052; --p-inv-accent-ink: #131311; --p-inv-action: #eeece5; --p-inv-action-ink: #131311;
+  --r6-ok: #3ccf74;
+  --r6-dot: color-mix(in oklab, var(--p-ink) 11%, transparent);
+  --r6-rule: color-mix(in oklab, var(--p-ink) 16%, transparent);
+}
+
+/* ───── 2. 흐르는 문서: kit의 화면 높이 고정을 끈다 ───── */
+main > :is(section, .section), footer.closing {
+  height: auto !important; min-height: 0 !important;
+  padding: var(--r6-pad) 0 !important;
+  display: block !important;
+}
+main > :is(section, .section) > .wrap, footer.closing > .wrap { height: auto !important; display: block !important; }
+main > :is(section, .section) > .wrap > .fill { flex: none !important; }
+main > section + section { border-top: 1px solid var(--line); }
+
+/* ───── 3. 공통 조각 ───── */
+.r6-tag, .section-head > p.r6-tag {
+  font: 500 13px/1.4 var(--font-mono); max-width: none; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 20px;
+}
+/* 고정폭 글꼴의 띄어쓰기는 0.6em이라 한글 사이가 벌어져 보인다 → 한글 글꼴 띄어쓰기 폭(약 0.3em)에 맞춘다 */
+.r6-tag, .r6-status, .r6-box, .r6-fig figcaption, .ic-cell__meta, .rows__value, .r6-table p.muted, .footer__legal, .footer__col h3, .nav__link { word-spacing: -0.28em; }
+/* 제목 굵기: 레퍼런스의 굵은 세리프에 맞춰 600 */
+.r6-hero h1, main h2, .closing__cta h2 { font-weight: 600; }
+/* 제목 끝의 마침표: 문구는 그대로 두고 빨강 마침표만 그린다(화면 읽기 프로그램에는 읽히지 않게 alt 빈 문자열) */
+.r6-dot::after { content: "." / ""; color: var(--accent); }
+h2 { letter-spacing: -0.02em; }
+main h2, .closing__cta h2 { font-size: clamp(32px, 2.6vw + 14px, 52px); line-height: 1.18; }
+.section-head { margin-bottom: clamp(40px, 4vw, 64px); }
+.section-head p, .t-lead { color: var(--muted); }
+.r6-ico { width: 16px; height: 16px; flex: none; }
+
+/* 버튼: 직각, 레퍼런스처럼 낮지 않은 48px */
+.btn { border-radius: 0; height: 48px; padding: 0 22px; gap: 10px; font-weight: 500; }
+.btn--secondary { background: transparent; border: 1px solid var(--r6-rule); }
+.btn--secondary:hover { border-color: var(--ink); background: transparent; }
+.btn--sm { height: 36px; padding: 0 14px; }
+/* 밑줄 링크: 빨간 밑줄 */
+.r6-link, .link {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 6px;
+}
+.r6-link:hover, .link:hover { color: var(--accent); }
+.link { display: inline; }
+
+/* 메뉴줄: 미색 바탕 + 가는 아래선, 메뉴 글자는 고정폭 회색 */
+/* 반투명이면 스크롤 중 아래 글자가 메뉴 글자와 겹쳐 읽힌다 → 불투명 */
+.nav { background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav__link { font-family: var(--font-mono); font-size: 14px; color: var(--muted); letter-spacing: 0; }
+.nav__link:hover, .nav__item:hover > .nav__link { color: var(--accent); }
+.nav__logo { font-family: var(--font-display); font-weight: 500; }
+.nav__theme, .nav__toggle { border-radius: 0 !important; border-color: var(--r6-rule) !important; }
+.nav__actions .btn { height: 44px; }
+.nav__menu { border-radius: 0; }
+
+/* ───── 4. 히어로 ───── */
+main > .r6-hero {
+  padding: calc(var(--nav) + clamp(40px, min(7vw, 9vh), 104px)) 0 clamp(64px, min(8vw, 11vh), 120px) !important;
+  background-image: radial-gradient(circle at 1px 1px, var(--r6-dot) 1px, transparent 1.4px);
+  background-size: 24px 24px; background-position: 12px 12px;
+}
+main > .r6-hero > .wrap { display: block !important; }
+.r6-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(48px, 6vw, 112px); align-items: center; }
+.r6-hero h1 {
+  font-size: clamp(44px, min(4.4vw + 12px, 10.5vh), 92px); line-height: 1.1; letter-spacing: -0.03em;
+  max-width: 11ch; margin: 0;
+}
+.r6-lead { margin: clamp(24px, 2.4vw, 36px) 0 0; font-size: clamp(17px, 0.5vw + 14px, 21px); line-height: 1.65; color: var(--muted); max-width: 34em; }
+.r6-lead .hero__name { color: var(--ink); }
+.r6-status { margin: 28px 0 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 400 14px/1.5 var(--font-mono); color: var(--muted); }
+.r6-status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--r6-ok); box-shadow: 0 0 0 3px color-mix(in oklab, var(--r6-ok) 22%, transparent); }
+.r6-actions { margin-top: 36px; gap: 14px 16px; }
+.r6-actions .r6-link { margin-left: 8px; min-height: 44px; }
+.r6-expect { margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 40em; }
+
+/* 오른쪽 고정폭 목록 상자 */
+.r6-box {
+  border: 1px solid var(--r6-rule); background: var(--bg); padding: 28px 28px 8px;
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.6;
+}
+.r6-box__h { color: var(--muted); margin: 0 0 8px; font-size: 13px; letter-spacing: 0.04em; }
+.r6-box__list { list-style: none; margin: 0; padding: 0; }
+.r6-box__list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 18px 0 20px; border-top: 1px dashed var(--r6-rule); }
+.r6-box__list > li:first-child { border-top: 0; }
+.r6-box__list a {
+  color: var(--accent); font-weight: 500; justify-self: start;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+}
+.r6-box__list a:hover { text-decoration-thickness: 2px; }
+.r6-box__meta { font-size: 12px; color: var(--muted); align-self: center; }
+.r6-box__list p { grid-column: 1 / -1; margin: 8px 0 0; color: var(--ink); opacity: 0.82; }
+
+/* ───── 5. 일하는 방식: 세리프 문장 + 도판 ───── */
+.r6-approach__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(48px, 6vw, 112px); align-items: center; }
+#approach .mo-wh__text { font-family: var(--font-display); font-size: clamp(28px, 1.9vw + 14px, 46px); line-height: 1.42; letter-spacing: -0.02em; margin: 0; max-width: 22em; }
+#approach .mo-wh__text strong { font-weight: inherit; color: var(--accent); }
+.r6-fig { margin: 0; border: 1px solid var(--r6-rule); padding: 10px; background: var(--bg); }
+.r6-fig img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 32%; }
+.r6-fig figcaption { display: flex; gap: 10px; padding: 12px 4px 2px; font: 400 13px/1.5 var(--font-mono); color: var(--muted); }
+.r6-fig figcaption span { color: var(--accent); }
+
+/* ───── 6. 도구: 직각 격자, 고정폭 설명 ───── */
+#tools .grid--top { align-items: start; row-gap: 48px; }
+#tools .rows { margin-top: 16px; }
+.rows > li { border-bottom-color: var(--line); }
+#tools .rows__name { font-weight: 400; }
+#tools .rows__value, #work .rows__value, #request .rows__value { font: 400 13px/1.6 var(--font-mono); color: var(--muted); }
+.ic-grid--mosaic { border-radius: 0; background: var(--r6-rule); border-color: var(--r6-rule); }
+.ic-grid--mosaic > .ic-cell { padding: 18px 18px 16px; gap: 12px; }
+.ic-cell__name { font-size: 15px; }
+.ic-cell__meta { font: 400 12px/1.4 var(--font-mono); color: var(--muted); letter-spacing: 0; }
+.ic-tile { border-radius: 0 !important; }
+/* 낮은 PC 화면에서 칸 위아래를 줄이던 페이지 규칙은 이제 섹션이 늘어나므로 필요 없지만, 그대로 두어도 해가 없다 */
+
+/* ───── 7. 작업: 번호 붙은 목록 + 선 하나 두른 도판 ───── */
+#work .grid--top { align-items: start; row-gap: 40px; }
+#work .rows, #request .r6-steps { counter-reset: r6; }
+#work .rows > li { counter-increment: r6; position: relative; padding-left: 44px; cursor: pointer; }
+#work .rows > li::before {
+  content: counter(r6, decimal-leading-zero); position: absolute; left: 0; top: 0;
+  font: 500 13px/2 var(--font-mono); color: var(--accent);
+}
+#work .rows > li:not(:first-child)::before { top: var(--s-4, 16px); }
+#work .rows > li > p { color: var(--muted); }
+/* peek: 고른 행은 이름에 빨간 밑줄 */
+#work .rows > li:is(:hover, :focus-visible, .is-active, [aria-current="true"], [data-active]) .rows__name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+/* 폭을 못 박으면 폰에서 그리드 칸이 내용(절대 위치 사진)만큼 줄어 0폭으로 접힌다 */
+#work .frame, #request .frame { width: 100%; }
+#work .frame { border-radius: 0; border: 1px solid var(--r6-rule); background: var(--surface); padding: 10px; height: auto; aspect-ratio: 820 / 720; box-shadow: none; }
+#work .frame .frame__img { border-radius: 0; }
+
+/* ───── 8. 의뢰: 머리말 + 다이어그램, 아래에 01·02·03 상자 셋 ───── */
+#request .grid--top { align-items: stretch; row-gap: 40px; }
+#request .frame { border-radius: 0; border: 1px solid var(--r6-rule); background: var(--bg); height: auto; min-height: 320px; box-shadow: none; }
+#request .panel { border-radius: 0; }   /* 높이(--p-h)는 페이지 규칙 그대로: PC 100%, 폰 360px */
+.r6-steps {
+  list-style: none; padding: 0; margin: clamp(48px, 5vw, 72px) 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  border: 1px solid var(--r6-rule);
+}
+.r6-steps > li {
+  counter-increment: r6; display: flex !important; flex-direction: column; gap: 10px;
+  padding: 28px 28px 32px !important; border-bottom: 0 !important; border-left: 1px solid var(--r6-rule);
+  background: var(--bg);
+}
+.r6-steps > li:first-child { border-left: 0; }
+.r6-steps > li::before { content: counter(r6, decimal-leading-zero); font: 500 13px/1 var(--font-mono); color: var(--accent); margin-bottom: 10px; }
+.r6-steps .rows__name { order: 1; }
+.r6-steps > li > p { order: 2; color: var(--muted); margin: 0 !important; }
+.r6-steps .rows__value { order: 3; text-align: left; margin-top: auto; padding-top: 14px; }
+.r6-steps .rows__value::before { content: "— "; }
+
+/* 목록 항목 제목(세리프)은 페이지 규칙을 그대로 쓰고, 의뢰 상자에서만 조금 크게 */
+.r6-steps .rows__name { font-size: clamp(20px, 0.6vw + 15px, 24px) !important; }
+
+/* ───── 9. 프로젝트: 레퍼런스의 기술 표처럼 「이름 | 설명 | 쓴 도구」 ───── */
+.r6-table { grid-column: 1 / -1 !important; border-top: 1px solid var(--line); }
+.r6-table > li {
+  display: grid !important; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) !important;
+  column-gap: clamp(24px, 3vw, 48px); padding-block: 28px !important; align-items: baseline;
+}
+.r6-table > li:first-child { padding-top: 28px !important; }
+.r6-table > li > .rows__name { grid-column: 1; grid-row: 1; }
+.r6-table > li > p:not(.muted) { grid-column: 2; grid-row: 1; margin: 0 !important; color: var(--muted); max-width: none; }
+.r6-table > li > p.muted { grid-column: 3; grid-row: 1; margin: 0; font: 400 13px/1.7 var(--font-mono); color: var(--ink) !important; }
+
+/* ───── 10. 마감: 빨강 띠 대신 점 바탕 위 상자 하나 ───── */
+footer.closing {
+  background-image: radial-gradient(circle at 1px 1px, var(--r6-dot) 1px, transparent 1.4px);
+  background-size: 24px 24px; background-position: 12px 12px;
+  border-top: 1px solid var(--line);
+  padding-bottom: 40px !important;
+}
+footer.closing > .wrap { display: grid !important; row-gap: clamp(72px, 8vw, 120px) !important; }
+.r6-close {
+  border: 1px solid var(--r6-rule); background: var(--bg);
+  padding: clamp(32px, 4vw, 64px); gap: 0 !important;
+}
+.r6-close .section-head { margin: 0; gap: 0; }
+.r6-close .section-head p:not(.r6-tag) { margin-top: 20px; color: var(--muted); }
+.r6-close .section-head .r6-tag { color: var(--accent); }
+.r6-close h2 { max-width: 18ch; }
+.r6-close > .btn--xl { align-self: start !important; width: auto !important; height: 56px; padding: 0 28px; font-size: 18px; margin-top: 36px; }
+.r6-close .mail-copy { margin-top: 24px; font-family: var(--font-mono); font-size: 15px; }
+.r6-close .mail-copy__status { font-family: var(--font-text); }
+.r6-close .r6-expect { margin-top: 16px; }
+
+.closing__links .footer__lede { color: var(--muted); }
+.footer__col h3 { font-family: var(--font-mono) !important; font-size: 12px !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent) !important; }
+.footer__legal { font: 400 12px/1.6 var(--font-mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+/* 페이지 <style>의 빨강 띠 규칙이 남기는 흔적 지우기 */
+.closing__cta .mail-copy__status, .closing__cta .section-head p { color: var(--muted); }
+.closing__cta .btn--secondary { border-color: var(--r6-rule); }
+.closing__cta ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ───── 11. 다크 맞춤 ───── */
+html[data-theme="dark"] .ground-inverse { box-shadow: none; }
+/* 도구 아이콘 칸: theme.css가 미색 판을 깔아 주는데, 직각 격자에선 작은 미색 정사각형이 점처럼 튀어 판을 조금 낮춘다 */
+html[data-theme="dark"] .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) { --tile-bg: #e6e3da; box-shadow: none; }
+html[data-theme="dark"] .r6-fig img { filter: saturate(0.9) brightness(0.92); }
+/* 보고서 쪽·웹앱 화면 사진은 밝은 종이라 어두운 판에서 큰 흰 덩어리가 된다 → 한 단계 낮춘다 */
+html[data-theme="dark"] #work .frame__img { filter: brightness(0.84); }
+html[data-theme="dark"] #work .frame { background: #2a2925; }
+
+/* ───── 12. 반응형 ───── */
+/* 넓고 낮은 PC 화면(1830×730 등): 제목을 두 줄로 펴서 버튼이 첫 화면에 들게 */
+@media (min-width: 1280px) and (max-height: 820px) {
+  .r6-hero h1 { max-width: 9.5em; }
+  .r6-lead { margin-top: 20px; }
+  .r6-status { margin-top: 18px; }
+  .r6-actions { margin-top: 24px; }
+  .r6-expect { margin-top: 14px; }
+}
+@media (max-width: 1023px) {
+  .r6-hero__grid, .r6-approach__grid { grid-template-columns: minmax(0, 1fr); }
+  .r6-hero h1 { max-width: 12ch; }
+  .r6-box { max-width: 560px; }
+  .r6-fig { max-width: 560px; }
+  .r6-table > li { grid-template-columns: minmax(0, 1fr) !important; row-gap: 8px; }
+  .r6-table > li > :is(.rows__name, p) { grid-column: 1 !important; grid-row: auto !important; }
+}
+@media (max-width: 767px) {
+  .r6-steps { grid-template-columns: minmax(0, 1fr); }
+  .r6-steps > li { border-left: 0; border-top: 1px solid var(--r6-rule); }
+  .r6-steps > li:first-child { border-top: 0; }
+}
+@media (max-width: 639px) {
+  :root { --r6-pad: 72px; }
+  main > .r6-hero { padding-top: calc(var(--nav) + 40px) !important; }
+  .r6-hero h1 { font-size: clamp(40px, 11vw, 52px); }
+  /* kit은 폰에서 버튼 줄을 세로로 세우고 테두리 버튼을 밑줄 글자로 바꾼다 → 채운 버튼 한 줄, 그 아래 테두리 버튼과 밑줄 링크를 나란히 */
+  .r6-actions { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; }
+  .r6-actions > .btn--secondary { text-decoration: none !important; background: transparent !important; }
+  .r6-actions .btn--primary { flex: 1 1 100%; justify-content: center; }
+  .r6-actions .btn--secondary { flex: 1 1 0; justify-content: center; border: 1px solid var(--r6-rule) !important; height: 48px !important; }
+  .r6-actions .r6-link { flex: 1 1 0; margin-left: 0; justify-content: center; }
+  .r6-box { padding: 22px 20px 4px; }
+  #work .rows > li { padding-left: 36px; }
+  .r6-close { padding: 28px 22px; }
+  .r6-close > .btn--xl { width: 100% !important; align-self: stretch !important; justify-content: center; }
+}
