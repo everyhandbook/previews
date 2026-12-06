@@ -1,0 +1,76 @@
+/*
+  밝은/어두운 화면 전환(12/6). 원본 사이트의 다크 전환을 새 판에 되살린다.
+  - <html data-theme="light|dark">는 <head>의 인라인 스크립트가 첫 그림 전에 붙인다
+    (저장값 localStorage 「eh-site-theme」 → 없으면 시스템 설정 → 없으면 밝은 판).
+  - 밝은 판은 이 파일의 전환 버튼 말고는 아무것도 바꾸지 않는다. 다크 규칙은 모두 html[data-theme="dark"] 아래에만 둔다.
+  - 색은 kit의 팔레트 토큰(--p-*)만 갈아 끼우고, 토큰을 거치지 않는 몇 곳(도구 아이콘 칸, 마감 띠, 다이어그램)만 따로 맞춘다.
+*/
+
+/* ───── 전환 버튼: 메뉴줄의 메뉴 버튼(폰)과 같은 모양의 44px 칸, 해/달 아이콘 ───── */
+.nav__theme {
+  display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; margin: 0;
+  border-radius: var(--r-btn); border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+  cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.nav__theme:hover { color: var(--accent); border-color: currentColor; }   /* 원본 사이트처럼 올리면 빨강 */
+.nav__theme svg { width: 18px; height: 18px; display: block; }
+.nav__theme .nav__theme-sun { display: none; }
+html[data-theme="dark"] .nav__theme .nav__theme-sun { display: block; }
+html[data-theme="dark"] .nav__theme .nav__theme-moon { display: none; }
+/* PC: 메뉴 글자 줄(flex: 1)과 「메일로 문의하기」 사이. 메뉴줄 간격(64px, 1024~1279는 32px)을 버튼 쪽만 16px로 좁힌다 */
+@media (min-width: 1024px) { .nav__theme { margin-right: calc(var(--s-4) - var(--s-8)); } }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__theme { margin-right: calc(var(--s-4) - var(--s-6)); } }
+/* 태블릿·폰: 오른쪽 끝 무리(전환 · 문의 버튼 · 메뉴 버튼)의 맨 앞. 펼친 메뉴에서도 메뉴줄에 그대로 남는다 */
+@media (max-width: 1023px) {
+  .nav__theme { margin-left: auto; }
+  .nav:not(.is-open) .nav__bar > .nav__theme + .nav__actions { margin-left: 0; }
+  .nav__bar > .nav__theme ~ .nav__toggle { margin-left: 0 !important; }   /* kit의 「액션바가 있을 때 메뉴 버튼 margin-left: auto」를 덮는다 */
+}
+/* 스크립트가 없으면 전환이 안 되니 버튼도 두지 않는다 */
+@media (scripting: none) { .nav__theme { display: none; } }
+
+/* ───── 어두운 화면 팔레트: 원본 다크의 먹색 바탕(#0B0E14)과 미색 글자(#F2F1ED) ───── */
+html[data-theme="light"] { color-scheme: light; }   /* 시스템이 어두운 설정이어도 밝은 판을 고르면 스크롤바·폼도 밝게 */
+html[data-theme="dark"] {
+  color-scheme: dark;   /* 스크롤바·폼 요소도 어둡게 */
+  --p-bg: #0b0e14;
+  --p-surface: #161a22;
+  --p-ink: #f2f1ed;
+  --p-muted: #9a9993;          /* 바탕 대비 6.9:1, 카드 대비 6.2:1 */
+  --p-accent: #ff6a55;         /* 글자로 쓰는 빨강: 바탕 대비 6.8:1 (밝은 판 #d92b21은 어두운 바탕에서 3.9:1) */
+  --p-accent-ink: #0b0e14;
+  --p-action: #d92b21;         /* 버튼 바탕은 밝은 판과 같은 빨강(흰 글자 4.9:1) */
+  --p-action-ink: #ffffff;
+  /* 「만들고 있는 도구」 띠: 밝은 판에선 흰 종이 위 검정 띠, 어두운 판에선 바탕보다 한 단계 더 깊은 띠 + 위아래 가는 선 */
+  --p-inv-bg: #05070b;
+  --p-inv-surface: #12161d;
+  --p-inv-ink: #f2f1ed;
+  --p-inv-muted: #9a9993;
+  --p-inv-accent: #ff6a55;
+  --p-inv-accent-ink: #0b0e14;
+  --p-inv-action: #d92b21;
+  --p-inv-action-ink: #ffffff;
+}
+html[data-theme="dark"] .ground-inverse { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--p-ink) 10%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--p-ink) 10%, transparent); }
+
+/* 링크에 올렸을 때의 빨강: 버튼용 빨강은 어두운 바탕 글자로 3.9:1이라 글자용 빨강으로 */
+html[data-theme="dark"] :is(.menu-col a, .footer ul a, .footer__nav a):hover { color: var(--accent); }
+
+/* 마감 화면 빨강 띠: kit은 띠 바탕 = 강조색, 글자 = 강조색 위 글자색이다. 어두운 판의 강조색은 글자용으로 밝혀 두었으므로
+   띠는 한 단계 깊은 빨강 위 미색 글자(5.6:1), 큰 버튼은 미색 바탕에 같은 깊은 빨강 글자로 따로 둔다 */
+html[data-theme="dark"] .ground-brand {
+  --bg: #b42a1e; --ink: #f2f1ed; --muted: #f2f1ed;
+  --surface: color-mix(in oklab, #b42a1e 88%, #f2f1ed); --card: var(--surface);
+  --action: #f2f1ed; --action-ink: #b42a1e;
+  --line: color-mix(in oklab, #f2f1ed 14%, transparent); --line-strong: color-mix(in oklab, #f2f1ed 26%, transparent);
+}
+html[data-theme="dark"] .closing__cta ::selection { background: #f2f1ed; color: #b42a1e; }
+
+/* 도구 아이콘 칸: 로고에 남색(ego lite)·보라(Make)·검정(GitHub·Codex) 단색이 섞여 있어 어두운 칸에선 안 보인다.
+   kit이 어두운 바탕에서 쓰는 방식 그대로, 칸만 미색 판으로 두고 로고는 원래 색 그대로(반전 없음) */
+html[data-theme="dark"] .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) {
+  --tile-bg: color-mix(in oklab, var(--ink) 92%, var(--bg)); --tile-line: transparent; color: var(--bg);
+  box-shadow: 0 1px 2px color-mix(in oklab, #000 50%, transparent);
+}
+html[data-theme="dark"] .ic-tile:not(.ic-tile--ink, .ic-tile--brand) .ic-ink { filter: none; }
+html[data-theme="dark"] .ic-tile:not(.ic-tile--ink, .ic-tile--brand) .ic-paper { filter: invert(1); }
