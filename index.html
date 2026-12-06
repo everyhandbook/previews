@@ -49,7 +49,7 @@ var V=[
  {k:'6',p:'ref-06/',t:'연락 기대치 판',d:'고정폭 꼬리표, 세리프 제목, 해 본 일 상자.'},
  {k:'16',p:'ref-16/',t:'액자·질감 판',d:'얇은 액자와 노이즈, 모서리 배치의 미니멀.'}
 ];
-var READY=['original/','pr4/','ref-06/','ref-04/','ref-12/'];
+var READY=['original/','pr4/','ref-06/','ref-04/','ref-12/','ref-16/'];
 document.getElementById('list').innerHTML=V.map(function(v){var on=READY.indexOf(v.p)>=0;var inner='<span class="k">'+v.k+'</span><span><b>'+v.t+'</b><small>'+v.d+'</small></span><span class="go">'+(on?'열기 →':'준비 중')+'</span>';return '<li>'+(on?'<a href="'+v.p+'">'+inner+'</a>':'<div class="soon">'+inner+'</div>')+'</li>'}).join('');
 document.getElementById('t').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('eh-site-theme',n)}catch(e){}};
 </script>

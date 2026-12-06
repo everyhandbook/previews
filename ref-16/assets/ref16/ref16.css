@@ -1,0 +1,288 @@
+/*
+  레퍼런스 16 시안(12/6) — 액자와 질감, 극단적 미니멀.
+  kit(system.css)·페이지 CSS·theme.css 뒤에 읽어 겉모양만 덮어쓴다. 내용(문구·링크·도구 15칸)은 index.html 그대로.
+  - 액자: 화면 안쪽 1px 테두리(.r16-frame, 고정). 테두리 바깥 띠는 무지 바탕색으로 덮어 내용이 띠 아래로 지나가게 한다.
+  - 질감: SVG feTurbulence 점 무늬 한 장을 고정 배경(.r16-grain)으로 옅게, 첫 화면에만 같은 무늬를 마스크로 모아 구름(.r16-hero__cloud).
+    움직임 없음. 점 무늬는 180px 타일 하나라 그림 비용이 거의 없다.
+  - 색: 회색 종이(#e6e5e1)와 먹색(#131312) 두 판. 빨강은 강조 단어·화살표·메뉴 점·peek 점에만.
+  - 대비(본문 4.5:1 이상): 밝은 판 글자 14.4:1, 흐린 글자 6.0:1, 빨강 5.0:1 / 다크 글자 14.8:1, 흐린 글자 7.0:1, 빨강 6.6:1.
+*/
+
+/* ───────────── 팔레트·글꼴·액자 치수 ───────────── */
+:root, html[data-theme="light"] {
+  --p-bg: #e6e5e1; --p-surface: #dcdbd6; --p-ink: #161615; --p-muted: #55544f;
+  --p-accent: #b8261c; --p-accent-ink: #ffffff; --p-action: #161615; --p-action-ink: #e6e5e1;
+  --p-inv-bg: #e6e5e1; --p-inv-surface: #dcdbd6; --p-inv-ink: #161615; --p-inv-muted: #55544f;
+  --p-inv-accent: #b8261c; --p-inv-accent-ink: #ffffff; --p-inv-action: #161615; --p-inv-action-ink: #e6e5e1;
+  --frame-line: #8a8984;
+  /* 검은 점 무늬: 노이즈의 빨강 채널이 0.56을 넘는 곳만 점으로 남긴다(알파 = 16R − 8.9, 대략 넷 중 하나) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.7' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 0 0 0 -8.9'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-paper: .05;   /* 페이지 전체 종이 결(아주 옅게) */
+  --grain-cloud: .78;   /* 첫 화면 구름의 가장 짙은 곳 */
+}
+html[data-theme="dark"] {
+  --p-bg: #131312; --p-surface: #1c1c1a; --p-ink: #e7e5df; --p-muted: #a29f97;
+  --p-accent: #ff6a55; --p-accent-ink: #131312; --p-action: #e7e5df; --p-action-ink: #131312;
+  --p-inv-bg: #131312; --p-inv-surface: #1c1c1a; --p-inv-ink: #e7e5df; --p-inv-muted: #a29f97;
+  --p-inv-accent: #ff6a55; --p-inv-accent-ink: #131312; --p-inv-action: #e7e5df; --p-inv-action-ink: #131312;
+  --frame-line: #5e5d58;
+  /* 먹색 위의 밝은 점: 같은 무늬를 흰 점으로 */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.7' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 16 0 0 0 -8.9'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-paper: .04;
+  --grain-cloud: .5;
+}
+:root {
+  --font-display: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --display-weight: 250;
+  --display-tracking: -0.035em;
+  /* 액자: 위(--ft)·옆(--fs)·아래(--fb) 띠 두께와 액자 안쪽 여백(--in) */
+  --ft: 36px; --fs: 40px; --fb: 44px; --in: 40px;
+  --gut: calc(var(--fs) + var(--in));
+  --container: 1760px;
+  --r-lg: 0px; --r-md: 0px; --r-sm: 0px; --r-btn: 0px;
+  --line: color-mix(in oklab, var(--ink) 16%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 34%, transparent);
+  --sec: clamp(96px, 9vw + 40px, 168px);   /* 섹션 위아래 여백 */
+}
+@media (max-width: 1023px) { :root { --ft: 28px; --fs: 32px; --in: 28px; } }
+@media (max-width: 639px)  { :root { --ft: 16px; --fs: 24px; --in: 16px; --sec: 88px; } }
+html[lang="ko"] { --font-display: "Pretendard Variable", Pretendard, system-ui, sans-serif; }
+
+html { scroll-padding-top: calc(var(--ft) + 8px); }
+body { background: var(--bg); color: var(--ink); }
+::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 0; }
+
+/* ───────────── 질감과 액자 ───────────── */
+.r16-grain {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--grain) 0 0 / 180px 180px; opacity: var(--grain-paper);
+}
+.r16-frame {
+  position: fixed; z-index: 40; pointer-events: none;
+  inset: var(--ft) var(--fs) var(--fb) var(--fs);
+  border: 1px solid var(--frame-line);
+  /* 액자 바깥 띠: 바탕색 그림자로 덮어, 스크롤되는 내용이 띠 아래로 숨게 한다(노이즈도 액자 안에만) */
+  box-shadow: 0 0 0 100vmax var(--bg);
+}
+
+/* 아래 띠: 로고(처음으로)와 메일 문의. 메뉴줄·폰 하단 막대 대신 늘 보인다 */
+.r16-base {
+  position: fixed; z-index: 50; left: var(--fs); right: var(--fs); bottom: 0; height: var(--fb);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink);
+}
+.r16-base a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; transition: color var(--dur) var(--ease); }
+.r16-base a:hover { color: var(--accent); }
+.r16-base__home svg { width: 18px; height: 18px; }
+.r16-base__mail .m-arrow { width: 10px; height: 10px; color: var(--accent); }
+@media (max-width: 639px) { .r16-base a { min-height: 44px; } }
+
+/* 왼쪽 띠 아래: 세로쓰기 「밝게 / 어둡게」. 고른 쪽은 칸이 차고 글자가 진해진다 */
+.r16-theme {
+  position: fixed; z-index: 50; left: 0; bottom: var(--fb); width: var(--fs);
+  display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; padding-bottom: 2px;
+}
+.r16-theme button {
+  writing-mode: vertical-rl; text-orientation: upright;
+  display: inline-flex; align-items: center; gap: 7px; width: 100%; min-height: 24px; padding: 6px 0;
+  background: none; border: 0; cursor: pointer;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1; color: var(--muted);
+  transition: color var(--dur) var(--ease);
+}
+.r16-theme button::before {
+  content: ""; width: 9px; height: 9px; flex: none; box-sizing: border-box; border: 1px solid currentColor; background: transparent;
+}
+.r16-theme button[aria-pressed="true"] { color: var(--ink); }
+.r16-theme button[aria-pressed="true"]::before { background: currentColor; }
+.r16-theme button:hover { color: var(--accent); }
+.r16-theme button:focus-visible { outline-offset: -2px; }   /* 초점 테두리가 액자선에 겹치지 않게 띠 안쪽으로 */
+@media (scripting: none) { .r16-theme { display: none; } }
+@media (max-width: 639px) { .r16-theme button { font-size: 11px; gap: 6px; } .r16-theme button::before { width: 8px; height: 8px; } }
+
+/* ───────────── 첫 화면: 왼쪽 위 제목·메뉴, 오른쪽 아래 소개, 가운데는 비움 ─────────────
+   클래스를 두 번 쓴 것은 kit의 폰 규칙(main > :is(section,.section):not(.hero…) 최소 높이 100lvh)보다 우선하려는 것 */
+main > section.r16-hero.r16-hero {
+  position: relative; isolation: isolate;
+  height: auto; min-height: calc(100vh - var(--fb)); min-height: calc(100svh - var(--fb));
+  padding: calc(var(--ft) + var(--in)) calc(var(--fs) + var(--in)) calc(var(--in) + 4px);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "title title" "menu note"; column-gap: var(--s-7);
+}
+.r16-hero__cloud {
+  position: absolute; inset: var(--ft) var(--fs) 0; z-index: -1; pointer-events: none;
+  background: var(--grain) 0 0 / 180px 180px; opacity: var(--grain-cloud);
+  /* 왼쪽 위에서 가운데로 번지는 큰 구름 하나 + 오른쪽 아래 옅은 자락 */
+  --cloud: radial-gradient(ellipse 36% 52% at 33% 30%, #000 0%, rgba(0,0,0,.7) 30%, rgba(0,0,0,.22) 62%, transparent 100%),
+           radial-gradient(ellipse 28% 34% at 90% 102%, rgba(0,0,0,.34), transparent 100%);
+  -webkit-mask-image: var(--cloud); mask-image: var(--cloud);
+}
+.r16-hero__title { grid-area: title; }
+.r16-hero h1 {
+  font-family: var(--font-display); font-weight: 200; letter-spacing: -0.04em; line-height: 1.04;
+  font-size: clamp(44px, min(6.3vw, 12.4vh), 104px); text-wrap: wrap; margin-left: -0.04em;
+}
+.r16-hero__by { margin-top: clamp(10px, 1.4vh, 16px); font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: 0.01em; }
+.r16-menu { grid-area: menu; align-self: start; margin-top: clamp(28px, 6vh, 64px); }
+.r16-menu ul { display: grid; gap: 0; }
+.r16-menu a {
+  position: relative; display: inline-flex; align-items: center; min-height: 28px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.01em; transition: color var(--dur) var(--ease);
+}
+/* 레퍼런스의 「●」 자리: 올리거나 초점이 오면 글자 왼쪽에 빨간 점 */
+.r16-menu a::before {
+  content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: var(--accent); transform: scale(0); transition: transform var(--dur) var(--ease);
+}
+.r16-menu a:is(:hover, :focus-visible)::before { transform: scale(1); }
+.r16-menu a:hover { color: var(--accent); }
+.r16-hero__note { grid-area: note; align-self: end; justify-self: end; width: min(100%, 17.5em); font-size: 15px; }
+.r16-hero__note .hero__lead { font-size: 15px; line-height: 1.7; font-weight: 500; text-wrap: pretty; }
+.r16-hero__note .hero__name { font-weight: 700; }
+.r16-hero__note .r16-btn { margin-top: var(--s-5); }
+@media (max-width: 639px) {
+  main > section.r16-hero.r16-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "title" "menu" "note"; }
+  .r16-menu a { min-height: 36px; font-size: 15px; }
+  .r16-hero__note { justify-self: end; width: min(100%, 17em); }
+  .r16-hero__cloud { --cloud: radial-gradient(ellipse 80% 40% at 62% 34%, #000 0%, rgba(0,0,0,.66) 32%, rgba(0,0,0,.2) 64%, transparent 100%), radial-gradient(ellipse 60% 22% at 20% 104%, rgba(0,0,0,.3), transparent 100%); }
+}
+/* 첫 그림: 글자만 옅게 떠오른다(투명도만, 움직임 줄이기 설정이면 없음) */
+@media (prefers-reduced-motion: no-preference) {
+  .r16-hero > :not(.r16-hero__cloud) { animation: r16-in 900ms cubic-bezier(.2, .8, .2, 1) both; }
+  .r16-hero > .r16-menu { animation-delay: 120ms; }
+  .r16-hero > .r16-hero__note { animation-delay: 240ms; }
+  @keyframes r16-in { from { opacity: 0; } }
+}
+
+/* 작고 단정한 버튼: 1px 먹선, 각진 모서리, 빨간 화살표. 올리면 먹으로 찬다 */
+.r16-btn, .closing .btn--primary {
+  display: inline-flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; width: auto;
+  border: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink);
+  font: 600 14px/1 var(--font-text); letter-spacing: 0.01em; white-space: nowrap;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.r16-btn .m-arrow, .closing .btn--primary .m-arrow { width: 11px; height: 11px; color: var(--accent); stroke-width: 1.5; }
+.r16-btn:hover, .closing .btn--primary:hover { background: var(--ink); color: var(--bg); }
+
+/* ───────────── 아래 섹션 공통: 바탕 없음, 1px 선, 넓은 여백 ───────────── */
+main > :is(section, .section):not(.r16-hero), footer.closing {
+  height: auto !important; min-height: 0 !important; display: block;
+  padding: 0 0 var(--sec); background: none;
+}
+main > :is(section, .section):not(.r16-hero) > .wrap, footer.closing > .wrap {
+  height: auto; border-top: 1px solid var(--line); padding-top: calc(var(--sec) * .72);
+}
+main > :is(section, .section) > .wrap > .fill { flex: none; }
+.ground-inverse, .ground-brand { background: none; }
+.wrap { width: min(100% - 2 * var(--gut), var(--container)); }
+
+/* 제목은 얇고 크게, 본문은 작고 또렷하게 */
+h2 { font-weight: 250; font-size: clamp(32px, 2.9vw + 14px, 60px); line-height: 1.12; letter-spacing: -0.035em; }
+.section-head { gap: var(--s-4); max-width: 820px; margin-bottom: clamp(40px, 5vw, 72px); }
+.section-head p, .t-lead { font-size: 16px; line-height: 1.75; color: var(--ink); max-width: 44ch; }
+.t-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.rows > li { padding-block: 18px; }
+.rows > li:first-child { padding-top: 18px; border-top: 1px solid var(--line); }
+.rows__name { font-weight: 600; font-size: 15px; }
+.rows__value { font-size: 13px; color: var(--muted); }
+.rows > li > p { font-size: 15px; line-height: 1.7; }
+:is(#work, #request, #projects) .rows__name { font-family: var(--font-text); font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: -0.015em; }
+:is(#work, #request) .rows__value { font-size: 13px; }
+.link { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); }
+.link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.stack-6 > * + * { margin-top: var(--s-6); }
+
+/* 일하는 방식: 왼쪽 한 문장, 오른쪽 아래 사진 한 장을 액자 속 도판처럼 */
+#approach > .wrap {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6);
+  justify-content: stretch; align-items: start;
+}
+#approach > .wrap > .t-label { grid-column: 1 / span 7; }
+#approach .mo-wh__text {
+  grid-column: 1 / span 7; font-family: var(--font-text); font-weight: 300; letter-spacing: -0.025em;
+  font-size: clamp(24px, 1.5vw + 16px, 40px); line-height: 1.5; max-width: 22em;
+}
+.r16-plate { grid-column: 9 / -1; grid-row: 1 / span 3; align-self: end; justify-self: end; margin: 0;
+  /* 낮은 화면(1830×730 등)에서도 도판과 설명이 한 화면에 들도록 폭을 화면 높이에 맞춘다(4:5) */
+  width: min(100%, 440px, calc((100vh - 280px) * .8)); width: min(100%, 440px, calc((100svh - 280px) * .8)); }
+.r16-plate__img { padding: 10px; border: 1px solid var(--line-strong); }
+.r16-plate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; }
+.r16-plate figcaption { display: grid; gap: 4px; margin-top: var(--s-3); font-size: 13px; line-height: 1.5; }
+.r16-plate__meta { display: flex; justify-content: space-between; gap: var(--s-3); color: var(--muted); font-weight: 500; }
+.r16-plate__meta b { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 600; }
+.r16-plate__meta b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.r16-plate__title { font-weight: 600; }
+@media (max-width: 1023px) {
+  #approach > .wrap > .t-label, #approach .mo-wh__text { grid-column: 1 / -1; }
+  .r16-plate { grid-column: 4 / -1; grid-row: auto; margin-top: var(--s-4); }
+}
+@media (max-width: 639px) { .r16-plate { grid-column: 1 / -1; justify-self: stretch; width: auto; } }
+
+/* 도구 15칸: 상자 대신 가로줄만. 밝은 판은 로고를 판 없이 바로 올린다(다크는 theme.css의 미색 판 유지) */
+.ic-grid--mosaic { gap: 0; background: none; border: 0; border-radius: 0; overflow: visible; border-top: 1px solid var(--line); }
+.ic-grid--mosaic > .ic-cell { background: none; border-bottom: 1px solid var(--line); border-radius: 0; padding: 18px 12px 18px 0; }
+.ic-grid--mosaic > .ic-cell:hover { background: none; }
+.ic-cell__name { font-size: 15px; font-weight: 600; }
+.ic-cell__meta { font-size: 13px; }
+html:not([data-theme="dark"]) .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) { --tile-bg: transparent; box-shadow: none; }
+html[data-theme="dark"] .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) { border-radius: 4px; box-shadow: none; }
+@media (min-width: 1024px) {
+  #tools .grid > .span-6.start-7 { align-self: start; padding-top: 6px; }
+}
+
+/* 만들고 있는 도구: 검은 띠를 없애고 같은 종이 위에. 사진은 10px 여백을 둔 얇은 액자 */
+#work .frame, #request .frame { background: none; border: 1px solid var(--line-strong); border-radius: 0; }
+#work .frame--photo { --ratio: 76%; height: auto; }
+#work .frame--photo > .frame__img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); }
+#work [data-peek-to] { cursor: pointer; }
+#work [data-peek-to]:focus-visible { outline-offset: -2px; }
+#request .frame { padding: 0; height: auto; }
+/* 위쪽 맞춤은 PC 두 단에서만(폰·태블릿 세로 흐름에서 주면 틀 폭이 0으로 접힌다) */
+@media (min-width: 1024px) {
+  #work .frame--photo, #request .frame { align-self: start; }
+  /* 낮은 화면에서 사진 틀이 한 화면을 넘지 않게(비율 76%와 화면 높이 − 240px 중 작은 쪽) */
+  #work .frame--photo { --ratio: min(76%, calc(100vh - 240px)); --ratio: min(76%, calc(100svh - 240px)); }
+}
+#request .frame::before { display: none; }
+#request .panel { --p-h: clamp(340px, 30vw, 480px); width: 100%; background: none; }
+@media (max-width: 1023px) {
+  #work .grid.fill > .frame--fill, #request .grid.fill > .frame--fill { flex: none; min-height: 0; }
+}
+@media (max-width: 639px) {
+  #work .frame--photo { --ratio: 80%; }
+  #request .panel { --p-h: 340px; }
+}
+
+/* 마감: 빨강 띠 대신 같은 종이 위 큰 얇은 문장 + 작은 버튼 */
+footer.closing > .wrap, footer.closing.g2m > .wrap { display: grid; grid-template-rows: auto auto; row-gap: clamp(72px, 8vw, 128px); }   /* kit 폰 규칙(두 화면 높이 두 단)을 풀어 버튼과 링크 사이가 비지 않게 */
+.closing__cta, .closing__cta.close--type {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-6);
+  padding: 0; background: none; box-shadow: none; clip-path: none; color: var(--ink);
+}
+.closing__cta h2 { font-size: clamp(36px, 4.4vw + 12px, 88px); font-weight: 200; letter-spacing: -0.045em; line-height: 1.06; max-width: 11em; }
+.closing__cta .section-head { margin-bottom: 0; }
+.closing__cta .section-head p { color: var(--muted); }
+/* kit의 「마감 큰 버튼은 폭을 채움」(.closing__cta.close--type > .btn--xl:not(.btn--wide), 화면 절반 폭)보다 우선 */
+.closing .closing__cta.close--type > .btn--xl:not(.btn--wide) {
+  align-self: flex-start; margin-top: 0; width: auto; height: 48px; padding: 0 20px;
+  font: 600 15px/1 var(--font-text); letter-spacing: 0.01em;
+}
+.closing__cta .mail-copy { margin-top: 0; gap: var(--s-3) var(--s-4); }
+.closing__cta .mail-copy__addr { font-size: 14px; font-weight: 600; }
+.closing__cta .mail-copy__status { color: var(--muted); }
+.closing .btn--secondary { height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 0; background: none; color: var(--ink); font-size: 13px; }
+.closing .btn--secondary:hover { border-color: var(--ink); background: none; }
+.closing__links { border-top: 1px solid var(--line); padding-top: var(--s-7); }
+.closing__links .nav__logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.closing__links .nav__logo svg { width: 22px; height: 22px; }
+.closing__links .footer__lede { font: 300 18px/1.5 var(--font-text); letter-spacing: -0.01em; max-width: 22ch; }
+.footer__col h3 { font: 600 12px/1.4 var(--font-text); letter-spacing: 0.06em; color: var(--muted); margin-bottom: var(--s-3); }
+.footer__col li a { font-size: 14px; font-weight: 500; }
+.footer__col li a:hover { color: var(--accent); }
+.footer__legal { font-size: 12.5px; color: var(--muted); border-top: 0; margin-top: var(--s-7); padding-top: 0; }
+/* 아래 띠(--fb)에 마지막 줄이 가리지 않게 */
+footer.closing { padding-bottom: calc(var(--fb) + var(--in) + 8px); }
+
+/* 건너뛰기 링크: 초점이 오면 액자 안 왼쪽 위에 */
+.r16-skip { position: fixed; left: calc(var(--fs) + 8px); top: calc(var(--ft) + 8px); z-index: 60; }
+.r16-skip:focus { transform: none; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; }
