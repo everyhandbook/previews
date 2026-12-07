@@ -1,0 +1,71 @@
+/*
+  첫 화면 「3D 판」 시안(practice/ref-3d). 이 파일은 .hero--scene 안만 바꾼다.
+  층(뒤 → 앞): 섹션 바탕(정지 그림 · 첫 렌더 전과 WebGL이 없을 때) → canvas(장면) → 종이색 그라디언트 → 글자(.wrap, z-index 1)
+  - canvas는 장식: aria-hidden, pointer-events: none. 시차 입력은 섹션이 받는다(field.js).
+  - kit의 「첫 화면 = 정확히 한 화면」 높이 고정은 넓고 낮은 창(1830×730)·폰에서 내용을 누르므로,
+    이 화면만 「최소 한 화면, 내용이 길면 늘어남」으로 둔다.
+*/
+
+/* 높이: 최소 한 화면, 내용 기준 */
+main > .hero.hero--scene { height: auto; min-height: 100vh; min-height: 100svh; }
+main > .hero.hero--scene > .wrap {
+  height: auto;
+  min-height: calc(100vh - var(--nav) - var(--hgap) - var(--hpadb) - var(--bar));
+  min-height: calc(100svh - var(--nav) - var(--hgap) - var(--hpadb) - var(--bar));
+}
+.hero--scene > .wrap > .hero-text { height: auto; }
+
+/* 정지 그림: 장면을 한 번 그려 저장한 것. 첫 렌더가 끝나면 canvas가 그 위를 덮는다 */
+.hero--scene { background: #eef0ec url("field-light.webp") 50% 50% / cover no-repeat; }
+html[data-theme="dark"] .hero--scene { background: #10141d url("field-dark.webp") 50% 50% / cover no-repeat; }
+@media (max-width: 1023px) {
+  .hero--scene { background-image: url("field-light-tall.webp"); background-position: 50% 100%; }
+  html[data-theme="dark"] .hero--scene { background-image: url("field-dark-tall.webp"); }
+}
+
+.hero--scene > .hero__scene {
+  position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity .6s ease;
+}
+.hero--scene > .hero__scene[data-rendered="true"] { opacity: 1; }
+
+/* 장면과 글자 사이의 종이색 그라디언트(밝은 판: 흰 종이, 어두운 판: 먹색 — 토큰을 따라 저절로 뒤집힌다).
+   스킬 기준 수치(왼쪽 94% → 28% 지점 86% → 65% 지점 29%)에서 출발해, 이 사이트의 글 열(약 6~43%)에 맞췄다 */
+.hero--scene > .hero__veil {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--bg) 95%, transparent) 4%,
+    color-mix(in srgb, var(--bg) 88%, transparent) 30%,
+    color-mix(in srgb, var(--bg) 62%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 22%, transparent) 64%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 86%);
+}
+/* 글이 장면 위쪽에 쌓이는 화면(1023px 이하): 그라디언트도 위 → 아래 */
+@media (max-width: 1023px) {
+  .hero--scene > .hero__veil {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 92%, transparent) var(--veil-text, 46%),
+      color-mix(in srgb, var(--bg) 45%, transparent) calc(var(--veil-text, 46%) + 12%),
+      color-mix(in srgb, var(--bg) 0%, transparent) calc(var(--veil-text, 46%) + 30%));
+  }
+}
+
+/* 떠 있는 카드: 사진 위 대신 장면 위 오른쪽 아래, 글 열과 같은 아랫선 */
+.hero--scene .hero__aside { display: flex; justify-content: flex-end; align-items: flex-end; }
+.hero--scene .hero__aside > .ly-float { position: relative; left: auto; right: auto; bottom: auto; top: auto; width: min(300px, 100%); }
+@media (min-width: 1024px) {
+  .hero--scene .hero__aside { grid-column: 9 / -1; align-self: end; }
+}
+@media (max-width: 1023px) {
+  .hero--scene .hero__aside { margin-top: auto; padding-top: var(--s-8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--scene > .hero__scene { transition: none; }
+}
+
+/* 글 열을 첫 화면 높이까지 늘린다(제목은 위, 리드·버튼은 아랫선 — 기준판과 같은 표지 배치).
+   kit의 .wrap 격자(행 minmax(0,1fr))는 높이가 auto일 때 최소 높이까지 늘지 않아 flex 열로 바꾼다 */
+main > .hero.hero--scene > .wrap { display: flex; flex-direction: column; }
+main > .hero.hero--scene > .wrap > .hero-text { flex: 1 0 auto; }
