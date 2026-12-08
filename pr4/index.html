@@ -140,7 +140,7 @@
   #request .panel { background: transparent; }
   #request .panel::before, #request .panel::after { display: none; }
 
-  /* 글꼴 · 목록 항목 제목(만들고 있는 도구·의뢰 방식 세 줄·마친 프로젝트)을 20px 세리프로.
+  /* 글꼴 · 목록 항목 제목(운영 중인 도구·의뢰 방식 세 줄·마친 프로젝트)을 20px 세리프로.
      이름(16px 500)과 설명(16px 400)이 굵기 한 단계 차이뿐이라 훑어 읽을 때 층이 안 갈렸다. 제목 = 세리프, 설명 = Pretendard, 꼬리표 = 작은 회색 */
   :is(#work, #request, #projects) .rows > li { align-items: baseline; }
   /* 500: 제목 글꼴이 Noto Serif KR 하나라 라틴·한글 모두 받아 둔 500으로 (12/6 글꼴 재판단 전에는 450 = Source Serif 450 + 한글 500) */
@@ -275,7 +275,7 @@
 
   <section class="section ground-inverse" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="work-h">만들고 있는 도구 4가지</h2><p>회사에서는 업무 흐름 분석, 자동화 시범 구축, 웹서비스 구현의 3단계로 AI 전환을 진행하고, 개인적으로는 읽고 배우는 도구를 만듭니다.</p></div>
+      <div class="section-head"><h2 id="work-h">운영 중인 도구 4가지</h2><p>회사에서는 업무 흐름 분석, 자동화 시범 구축, 웹서비스 구현의 3단계로 AI 전환을 진행하고, 개인적으로는 읽고 배우는 도구를 만듭니다.</p></div>
       <div class="grid grid--top fill" data-peek>
         <ul class="rows span-5">
           <li data-peek-to="report" tabindex="0"><span class="rows__name">보고서 초안 생성 도구</span><p>과업지시서를 올리면 자료 조사부터 회사 서식 출력까지 이어집니다.</p><span class="rows__value">회사</span></li>
@@ -317,14 +317,14 @@
       <div class="section-head"><h2 id="projects-h">마친 프로젝트 6건</h2><p>완료했거나 운영 단계를 마친 개인·클라이언트 자동화와 사내 과제 중 일부입니다.</p></div>
       <div class="grid grid--top">
         <ul class="rows span-6">
-          <li><span class="rows__name">자료조사 자동화 웹앱 2종</span><p>검색어와 자료 유형을 넣으면 신뢰 도메인 위주로 모아 정리합니다. 국가유산팀과 환경조경팀이 씁니다.</p><p class="t-small muted">AI Studio · Cloud Run · Google Sheets</p></li>
+          <li><span class="rows__name">자료조사 자동화 웹앱 2종</span><p>검색어와 자료 유형을 넣으면 신뢰 도메인 위주로 모아 정리합니다.</p><p class="t-small muted">AI Studio · Cloud Run · Google Sheets</p></li>
           <li><span class="rows__name">보고서 작성 지원 기능</span><p>자료를 바탕으로 SWOT 분석 초안을 만들고 오타와 사실 오류를 검토합니다. 지금의 보고서 초안 자동화로 이어졌습니다.</p><p class="t-small muted">Gemini · RAG</p></li>
           <li><span class="rows__name">AI 뉴스 일일 브리핑</span><p>매일 20건 이상의 뉴스를 자동으로 모으고 요약해 브리핑으로 전달합니다.</p><p class="t-small muted">Apps Script · Cloud Functions · Make</p></li>
         </ul>
         <ul class="rows span-6 start-7">
           <li><span class="rows__name">n8n 셀프호스팅과 Make 이전</span><p>Google Cloud VM에 n8n을 직접 올리고 커스텀 도메인과 HTTPS를 붙인 뒤 기존 Make 워크플로를 옮겼습니다.</p><p class="t-small muted">Google Cloud VM · n8n · Postgres</p></li>
           <li><span class="rows__name">영수증 OCR 자동화</span><p>영수증 형식과 상관없이 데이터를 뽑아 정리하는 OCR 자동화입니다.</p><p class="t-small muted">Cloud Vision · Make · OpenAI</p></li>
-          <li><span class="rows__name"><a class="link" href="https://www.inflearn.com/course/make_apps_script_ai">인프런 업무자동화 강의</a></span><p>Make, Apps Script, AI로 업무를 자동화하는 46강 입문 강의. 2026년 11월 기준 평점 4.7, 수강생 60명입니다.</p><p class="t-small muted">교육 콘텐츠</p></li>
+          <li><span class="rows__name"><a class="link" href="https://www.inflearn.com/course/make_apps_script_ai">인프런 업무자동화 강의</a></span><p>Make, Apps Script, AI로 업무를 자동화하는 46강 입문 강의로, 수강 평점은 4.7입니다.</p><p class="t-small muted">교육 콘텐츠</p></li>
         </ul>
       </div>
     </div>
@@ -359,7 +359,6 @@
       <div class="footer__legal">
         <span>&copy; 2026 김태형 · 모두의 핸드북</span>
         <div class="socials"></div>
-        <span>제품 이름과 로고는 각 소유자의 상표입니다.</span>
       </div>
     </div>
   </div>
