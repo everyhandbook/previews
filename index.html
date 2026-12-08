@@ -43,14 +43,14 @@ button{font:500 13px "JetBrains Mono",monospace;background:none;color:var(--fg);
 <script>
 var V=[
  {k:'원본',p:'original/',t:'지금 공개 중인 판',d:'미색 바탕 + 다크 전환. 2026-12-06 기준(태그 style-original).'},
- {k:'새 판',p:'pr4/',t:'새 디자인(taste + impeccable)',d:'Pretendard 본문, Noto Serif KR 제목, 다크 전환 포함.'},
+ {k:'새 판',p:'pr4/',t:'새 디자인(taste + impeccable) — 정식 반영 후보',d:'Pretendard 본문, Noto Serif KR 제목, 다크 전환, 첫 화면 붓 도면 효과 포함(PR #4).'},
  {k:'12',p:'ref-12/',t:'잡지형 여백 판',d:'미색 바탕, 큰 글자, 넓은 여백.'},
  {k:'4',p:'ref-04/',t:'숫자 띠 판',d:'굵은 제목, 버튼 아래 숫자 한 줄과 NOW.'},
  {k:'6',p:'ref-06/',t:'연락 기대치 판',d:'고정폭 꼬리표, 세리프 제목, 해 본 일 상자.'},
  {k:'16',p:'ref-16/',t:'액자·질감 판',d:'얇은 액자와 노이즈, 모서리 배치의 미니멀.'},
  {k:'3D',p:'ref-3d/',t:'3D 들판 판',d:'새 판에서 첫 화면만 3D로. 들판 위에 빨간 경계선이 그어지고, 다크에서는 해 질 녘.'},
  {k:'2D',p:'ref-timeline/',t:'타임라인 판',d:'새 판에서 「의뢰」 섹션만 바꿈. 스크롤하면 세 단계를 따라 빨간 선이 차오릅니다.'},
- {k:'붓',p:'ref-ink/',t:'붓 도면 판',d:'새 판에서 첫 화면 사진만 바꿈. 도면 선이 붓으로 그려진 뒤 실제 항공사진이 스며 오릅니다.'}
+ {k:'붓',p:'ref-ink/',t:'붓 도면 판',d:'도면 선이 붓으로 그려진 뒤 실제 항공사진이 스며 오릅니다. 지금은 새 판(PR #4)에 합쳐짐.'}
 ];
 var READY=['original/','pr4/','ref-06/','ref-04/','ref-12/','ref-16/','ref-3d/','ref-timeline/','ref-ink/'];
 document.getElementById('list').innerHTML=V.map(function(v){var on=READY.indexOf(v.p)>=0;var inner='<span class="k">'+v.k+'</span><span><b>'+v.t+'</b><small>'+v.d+'</small></span><span class="go">'+(on?'열기 →':'준비 중')+'</span>';return '<li>'+(on?'<a href="'+v.p+'">'+inner+'</a>':'<div class="soon">'+inner+'</div>')+'</li>'}).join('');

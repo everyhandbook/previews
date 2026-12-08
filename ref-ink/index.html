@@ -21,8 +21,9 @@
      원본 사이트와 같은 저장 키(eh-site-theme) → 없으면 시스템 설정 → 없으면 밝은 판. 브라우저 막대 색(theme-color)도 함께 -->
 <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('eh-site-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0b0e14')}})()</script>
 <!-- 붓 효과(12/8 시안): 첫 화면 QGIS 사진을 선화가 그려진 뒤 사진이 스며 오르게. 연출을 할 때만 첫 그림 전에 사진을 가린다(html.ink-wait).
-     움직임 줄이기·data-motion="off"·자동 화면 캡처·캔버스 없음이면 가리지 않는다. 모듈이 3초 안에 시작하지 못하면 사진을 그냥 보인다. 연출할 때만 선화 PNG를 여기서 바로 받아 디코드를 앞당긴다 -->
-<script>(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off'||(/HeadlessChrome/.test(navigator.userAgent)&&d.dataset.motion!=='live')||!window.IntersectionObserver||!window.HTMLCanvasElement)return;d.classList.add('ink-wait');var i=new Image();i.decoding='async';i.src='assets/ink/qgis-boundary-ink.png';window.__inkPlate=i;setTimeout(function(){if(!d.classList.contains('ink-run'))d.classList.remove('ink-wait')},3000)}catch(e){}})()</script>
+     움직임 줄이기·data-motion="off"·자동 화면 캡처·캔버스 없음이면 가리지 않는다. 모듈이 3초 안에 시작하지 못하면 사진을 그냥 보인다.
+     연출할 때만 준비 계산 워커(선화 받기·디코드·도착 시각)를 여기서 바로 띄워, 사이트의 다른 스크립트와 나란히 끝나게 한다 -->
+<script>(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off'||(/HeadlessChrome/.test(navigator.userAgent)&&d.dataset.motion!=='live')||!window.IntersectionObserver||!window.HTMLCanvasElement)return;d.classList.add('ink-wait');try{var w=new Worker('assets/ink/ink-worker.js',{type:'module'});window.__inkPrep=new Promise(function(r){w.onmessage=function(e){r(e.data);w.terminate()};w.onerror=function(){r(null);w.terminate()}})}catch(e){}setTimeout(function(){if(!d.classList.contains('ink-run'))d.classList.remove('ink-wait')},3000)}catch(e){}})()</script>
 <link rel="canonical" href="https://everyhandbook.github.io/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -63,6 +64,7 @@
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/ink/ink-qgis.js">
+<link rel="modulepreload" href="assets/ink/ink-core.js">
 <link rel="modulepreload" href="assets/ink/qgis-boundary-geom.js">
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">

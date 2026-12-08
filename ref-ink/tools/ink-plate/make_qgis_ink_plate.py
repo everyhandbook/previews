@@ -7,12 +7,13 @@
       - 주황(사진의 경계선 색 그대로)  : AI가 그은 경계 다각형. alpha 255
       - 옅은 주황(alpha 낮음)          : 다각형 안쪽 물감(옅은 칠)
       - 청록                           : 지적 경계 같은 청록 선
-      - 무채색(먹)                     : 흰 선·번호·축척·건물 윤곽·숲 가장자리·밭고랑·나무 갓
-    어두운 화면에서는 ink-qgis.js가 무채색 화소만 밝은 먹색으로 바꿔 쓴다(별도 판 없음).
+      - 무채색(먹)                     : 흰 선·축척·건물 윤곽·숲 가장자리·밭고랑·나무 갓
+      - 번호 원                        : 흰 바탕·검은 테두리·숫자(사진의 번호 원과 같은 모양)
+    어두운 화면에서는 ink-qgis.js가 먹 화소만 밝은 먹색으로 바꿔 쓴다(번호 원은 그대로, 별도 판 없음).
   assets/ink/qgis-boundary-geom.js   붓 경로에 쓰는 다각형 꼭짓점·번호 위치(0~1 정규화 좌표)
 
 원본 사진은 읽기만 한다. 실행: python tools/ink-plate/make_qgis_ink_plate.py (레포 최상위에서)
-필요: numpy, opencv-python, Pillow
+필요: numpy, opencv-contrib-python(cv2.ximgproc 세선화), Pillow. 사이트 실행에는 필요 없는 제작 도구다
 미리보기: python tools/ink-plate/make_qgis_ink_plate.py <미리보기.png>  (밝은 판 | 어두운 판 | 원본 사진)
 """
 import json, os, sys
@@ -96,12 +97,24 @@ inside = cv2.dilate(region_full, k(7)).astype(bool)   # 다각형 안은 옅은 
 def dog(img, s1, s2):
     return cv2.GaussianBlur(img, (0, 0), s1) - cv2.GaussianBlur(img, (0, 0), s2)
 
-# 숲 지시자: 나무 갓 그늘(굵은 DoG의 어두운 점)이 모인 곳. 밭·논은 이 축척에서 거의 비어 있다
-coarse_raw = np.clip((-0.02 - dog(Lc, 2.2, 4.4)) / 0.03, 0, 1)
-forest_ind = cv2.GaussianBlur(coarse_raw, (0, 0), 22)
-forest = forest_ind > np.percentile(forest_ind, 40)
-forest = cv2.morphologyEx(forest.astype(np.uint8), cv2.MORPH_CLOSE, k(41))
-forest = cv2.morphologyEx(forest, cv2.MORPH_OPEN, k(31)).astype(bool)
+RIDGE_T = float(os.environ.get('INK_RIDGE_T', '0.02'))   # 밝은 둑 능선 임계값
+STRIPE_T = float(os.environ.get('INK_STRIPE_T', '0.005'))  # 줄무늬 밭 판정(고랑 응답 밀도)
+# 숲 지시자: 거친 축척(DoG 4/8)의 명암 변화 세기. 나무 갓 그늘이 있는 숲은 0.009 이상, 밭·논 안쪽은 0.003 이하로
+# 고정 임계값 하나로 갈린다(12/8 실측: 숲 6곳 0.009~0.023, 위쪽 밭 0.002~0.003, 왼쪽 아래 논 0.001~0.002).
+# 예전의 「어두운 점 밀도 + 백분위」 판정은 왼쪽 아래 논까지 숲으로 잡아 논 위에 나무 갓 기호가 찍혔다
+# 밭고랑 원응답: 고랑 방향(왼위→오른아래)으로 맞춘 Gabor 필터. 평행한 가는 줄에만 반응한다(숲 판정에도 쓴다)
+fur = np.zeros_like(Lc)
+for th in np.deg2rad([118, 122, 126]):
+    kern = cv2.getGaborKernel((21, 21), 2.5, th, 7.0, 0.3, 0, ktype=cv2.CV_32F)
+    kern -= kern.mean(); kern /= np.abs(kern).sum()
+    fur = np.maximum(fur, cv2.filter2D(-Lc, cv2.CV_32F, kern))
+energy = cv2.GaussianBlur(np.abs(dog(Lc, 4.0, 8.0)), (0, 0), 12)
+# 줄무늬 밭도 거친 축척 변화가 커서 숲처럼 보인다 → 고랑 응답이 모인 곳은 뺀다
+stripes = cv2.GaussianBlur(np.maximum(fur, 0), (0, 0), 12)
+forest = ((energy > 0.008) & (stripes < STRIPE_T)).astype(np.uint8)
+forest = cv2.morphologyEx(forest, cv2.MORPH_OPEN, k(71))     # 논 사이 풀밭 길(폭 40~60px)·좁은 나무줄은 숲으로 치지 않는다
+forest = cv2.morphologyEx(forest, cv2.MORPH_CLOSE, k(41))
+forest = drop_small(forest, 45000)                            # 건물 옆 작은 덩어리 제외
 forest_soft = cv2.GaussianBlur(forest.astype(np.float32), (0, 0), 6)
 
 # ───── 4. 펜 선 세 종류 ─────
@@ -110,21 +123,31 @@ forest_soft = cv2.GaussianBlur(forest.astype(np.float32), (0, 0), 6)
 ms = cv2.pyrMeanShiftFiltering(clean, 12, 18, maxLevel=2)
 g = cv2.GaussianBlur(cv2.cvtColor(ms, cv2.COLOR_BGR2GRAY), (0, 0), 1.5)
 ed = cv2.Canny(g, 18, 40) > 0
+# 밝은 둑·길은 Canny가 양쪽 가장자리를 둘 다 잡아 이중선이 된다. 밝은 능선(DoG 1.5/3)으로 둑을 따로 찾아
+# 가운데 한 줄만 긋고, 그 띠 안의 Canny 가장자리는 지운다(숲 밖에서만)
+ridge_raw = (dog(Lc, 1.5, 3.0) > RIDGE_T) & ~forest & ~keep_out & ~inside
+ridge_raw = drop_small(ridge_raw, 80)
+ridge = cv2.ximgproc.thinning(ridge_raw.astype(np.uint8) * 255) > 0
+ridge = drop_small(ridge, 30)
+ed &= ~cv2.dilate(ridge_raw.astype(np.uint8), k(7)).astype(bool)
 ed &= ~keep_out & ~inside
 n, lbl, st, _ = cv2.connectedComponentsWithStats(ed.astype(np.uint8), 8)
 fshare = np.bincount(lbl.ravel(), weights=forest.ravel().astype(np.float64), minlength=n) / np.maximum(st[:, cv2.CC_STAT_AREA], 1)
 need = np.where(fshare > 0.5, 260, 45)
 keep = st[:, cv2.CC_STAT_AREA] >= need; keep[0] = False
-ed = keep[lbl]
+ed = keep[lbl] | ridge
 structure = cv2.GaussianBlur(cv2.dilate(ed.astype(np.uint8), k(2)).astype(np.float32), (0, 0), 0.6)
 
-# (2) 밭고랑: 고랑 방향(왼위→오른아래)으로 맞춘 Gabor 필터. 평행한 가는 줄에만 반응하고, 숲 밖에서만 쓴다
-fur = np.zeros_like(Lc)
-for th in np.deg2rad([118, 122, 126]):
-    kern = cv2.getGaborKernel((21, 21), 2.5, th, 7.0, 0.3, 0, ktype=cv2.CV_32F)
-    kern -= kern.mean(); kern /= np.abs(kern).sum()
-    fur = np.maximum(fur, cv2.filter2D(-Lc, cv2.CV_32F, kern))
-fur *= (1 - forest_soft)
+# (2) 밭고랑: 고랑이 실제로 모인 밭에서만 쓴다(논 사이 길·도로 가장자리의 줄 무늬는 빼고)
+fields = cv2.morphologyEx((stripes > 0.0038).astype(np.uint8), cv2.MORPH_OPEN, k(71))   # 도로처럼 좁은 줄무늬 띠는 밭이 아니다
+fields = drop_small(fields, 20000)
+# 흰 선(지도의 도로 경계)을 품은 줄무늬 덩어리는 밭이 아니라 도로·마당이다(12/8 실측: 도로 쪽 460px, 밭 두 곳 0px)
+n, lbl, st, _ = cv2.connectedComponentsWithStats(fields.astype(np.uint8), 8)
+on_road = np.bincount(lbl.ravel(), weights=white_line.ravel().astype(np.float64), minlength=n) >= 100
+on_road[0] = True
+fields = ~on_road[lbl]
+field_soft = cv2.GaussianBlur(fields.astype(np.float32), (0, 0), 8) * np.clip((stripes - 0.0034) / 0.0012, 0, 1) * (1 - forest_soft)
+fur *= field_soft
 t_hi = np.percentile(fur[~forest], 93)
 fur = np.clip((fur - 0.55 * t_hi) / (0.6 * t_hi), 0, 1)
 fur_m = drop_small(fur > 0.3, 40)
@@ -133,7 +156,7 @@ fur[keep_out | inside] = 0
 
 # (3) 나무 갓: 사진에서 나무 갓 꼭대기(밝은 점)를 찾아, 지도 도법처럼 열린 작은 호로 하나씩 그린다(숲 안에서만)
 Ls = cv2.GaussianBlur(Lc, (0, 0), 3.0)
-peak = (Ls >= cv2.dilate(Ls, k(15))) & forest & ~keep_out & ~inside
+peak = (Ls >= cv2.dilate(Ls, k(15))) & cv2.erode(forest.astype(np.uint8), k(11)).astype(bool) & ~keep_out & ~inside   # 숲 가장자리 안쪽만
 peak &= (Ls - cv2.GaussianBlur(Lc, (0, 0), 9)) > 0.006
 ys, xs = np.nonzero(peak)
 order = rng.permutation(len(xs))
@@ -205,8 +228,12 @@ if scalebox:
 wash = cv2.GaussianBlur(region_full.astype(np.float32), (0, 0), 1.5) * 36
 lay(wash, ORANGE_RGB)
 lay(stroke([poly], 2.3, True), ORANGE_RGB)
-# (아) 번호 원: 테두리 + 숫자
+# (아) 번호 원: 흰 바탕 + 테두리 + 숫자 — 사진의 번호 원과 같은 모양(JS도 이 색을 바꾸지 않는다).
+#   바탕을 비워 두면 어두운 화면에서 밝은 숫자가 사진의 흰 원판과 겹치는 순간 회색 덩어리로 뭉개진다
 for num, (cx, cy, r) in named.items():
+    yy, xx = np.mgrid[0:H, 0:W]
+    disc = cv2.GaussianBlur(((xx - cx) ** 2 + (yy - cy) ** 2 < (r - 1.2) ** 2).astype(np.float32), (0, 0), 0.7)
+    lay(disc * 255, (255, 255, 255))
     ring = stroke([np.c_[cx + (r - 0.8) * np.cos(t), cy + (r - 0.8) * np.sin(t)] for t in [np.linspace(0, 2 * np.pi, 90)]], 1.5, True)
     lay(ring * 0.92, INK)
     x0, y0, rr = int(cx - r), int(cy - r), int(2 * r + 1)

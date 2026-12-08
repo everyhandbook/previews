@@ -1,0 +1,23 @@
+/* 붓 효과(12/8 시안): 첫 화면 QGIS 사진 위에 잠시 겹치는 두 캔버스(사진 스밈 · 선화). 동작은 ink-qgis.js */
+
+/* 연출을 하는 동안만 원래 사진을 가린다. 끝나면 ink-qgis.js가 ink-wait를 떼고 같은 프레임에 캔버스를 지운다 */
+html.ink-wait .hero__media > img[data-ink] { opacity: 0; }
+
+/* 캔버스는 사진과 같은 틀·같은 자르기(object-fit: cover, 위치는 스크립트가 사진의 계산값을 복사) */
+.hero__media > canvas.ink-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; pointer-events: none;
+}
+/* 첫 화면 진입 때 사진이 1.05에서 자리 잡는 움직임(motion.css)을 캔버스도 똑같이 따른다 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.m-enter:not([data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-still) .hero__media > canvas.ink-layer {
+    transition: scale 1100ms var(--m-ease-enter);
+  }
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter]:not([data-enter="off"], .is-entering, .is-entered) .hero__media > canvas.ink-layer {
+    scale: 1.05;
+  }
+}
+@media print {
+  html.ink-wait .hero__media > img[data-ink] { opacity: 1; }
+  .hero__media > canvas.ink-layer { display: none; }
+}
