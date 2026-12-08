@@ -21,3 +21,10 @@ html.ink-wait .hero__media > img[data-ink] { opacity: 0; }
   html.ink-wait .hero__media > img[data-ink] { opacity: 1; }
   .hero__media > canvas.ink-layer { display: none; }
 }
+
+/* 지도 번호 ①~④가 다 보이게(12/8): 사진은 ①~③ 가운데(세로 48%)에 맞추고(index.html --ly-pos),
+   카드는 경계선 꼬리(사진 가로 50% 언저리, ③이 놓인 곳) 왼쪽에서 끝나게 좁힌다. 두 줄로 접혀도 된다.
+   폰·태블릿(1023px 이하)은 카드가 틀 폭을 거의 다 쓰므로 그대로 둔다. */
+@media (min-width: 1024px) {
+  .hero__media:has(> img[data-ink]) > .ly-float { width: min(300px, calc(48% - 2 * var(--s-5))); }
+}
