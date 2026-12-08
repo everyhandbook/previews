@@ -24,7 +24,26 @@ html.ink-wait .hero__media > img[data-ink] { opacity: 0; }
 
 /* 지도 번호 ①~④가 다 보이게(12/8): 사진은 ①~③ 가운데(세로 48%)에 맞추고(index.html --ly-pos),
    카드는 경계선 꼬리(사진 가로 50% 언저리, ③이 놓인 곳) 왼쪽에서 끝나게 좁힌다. 두 줄로 접혀도 된다.
-   폰·태블릿(1023px 이하)은 카드가 틀 폭을 거의 다 쓰므로 그대로 둔다. */
-@media (min-width: 1024px) {
+   태블릿(640px~)도 틀이 넓어 같은 규칙을 쓴다. 폰은 아래 규칙. */
+@media (min-width: 640px) {
   .hero__media:has(> img[data-ink]) > .ly-float { width: min(300px, calc(48% - 2 * var(--s-5))); }
+}
+
+/* 폰(639px 이하): 카드를 사진 위가 아니라 사진 아래로 뺀다(12/8). 카드가 틀 폭을 거의 다 써서
+   위에 얹으면 ③을 가리기 때문. 사진 칸은 번호 ①~③이 다 들어가는 높이(틀 폭의 0.92배) 아래로 줄지 않는다.
+   진입 때 1.05에서 자리 잡는 움직임은 칸 밖으로 번지므로 여기서는 끈다.
+   폰의 첫 화면은 내용만큼 늘어나므로(system.css) 사진 칸이 커져도 다음 섹션을 덮지 않는다. */
+@media (max-width: 639px) {
+  .hero--split .hero__media:has(> img[data-ink]) {
+    --ink-photo-min: calc((100vw - 2 * var(--gut)) * .92);
+    display: grid; grid-template-rows: minmax(var(--ink-photo-min), 1fr) auto; gap: var(--s-3);
+    min-height: calc(var(--ink-photo-min) + var(--s-3) + 96px);   /* 사진 최소 + 카드(약 85px): 모자라면 첫 화면이 늘어난다 */
+    border-radius: 0; background: none; overflow: visible;
+  }
+  .hero__media:has(> img[data-ink]) > :is(img, canvas.ink-layer) {
+    position: relative; inset: auto; grid-area: 1 / 1; height: 100%; min-height: 0; border-radius: var(--r-lg);
+    contain: size;   /* 사진의 원래 크기(900×1392)가 칸 높이를 밀어 올리지 않게 */
+    scale: none !important;
+  }
+  .hero__media:has(> img[data-ink]) > .ly-float { position: static; grid-area: 2 / 1; width: auto; }
 }
